@@ -24,7 +24,9 @@ with a key the Developer does not hold, so that it reaches the user's other devi
 Apart from that, the App makes no network requests of its own; the only other network activity
 associated with it is Apple's in-app purchase flow, and web pages or emails the user chooses to
 open from it (Section 3). It contains no analytics, advertising or crash-reporting services.
-Nothing entered into the App is transmitted to the Developer. The Developer has no access to that
+Through Apple, the Developer receives crash reports from users who allow it, and the feedback that
+people testing a pre-release version choose to send (Section 3). Apart from what a tester shows in
+such feedback, nothing entered into the App reaches the Developer. The Developer has no access to that
 data, on the device or in iCloud, and is therefore not in a position to disclose it.
 
 The Developer's website, remediesapp.com (the "Website"), is a separate matter and is described in
@@ -44,8 +46,8 @@ the Impressum: <https://ivan-davy.github.io/remedies-legal/impressum>.
 
 The Developer does not process the personal data entered into the App (see Sections 3 and 4) and is
 therefore not a controller of that data. The Developer is a controller only of data that a user
-sends to the Developer directly, such as the contents of a support email, and of the data processed
-through the Website (Section 12).
+sends to the Developer directly, such as the contents of a support email, of the diagnostics and
+feedback Apple passes on (Section 3), and of the data processed through the Website (Section 12).
 
 ## 2. Scope
 
@@ -87,6 +89,17 @@ The only network activity associated with the App is:
   Nothing from the user's records is included, and the user can change or delete any of it before
   sending.
 
+**Test versions and Apple's diagnostics.** A person who tests a pre-release version of the App
+through Apple's TestFlight service shares with the Developer what Apple's TestFlight privacy notice
+describes: the name or email address they joined with, their device and iOS version, crash reports,
+and any feedback and screenshots they choose to send. A screenshot shows whatever was on the screen.
+A user who has turned on *Share with App Developers* in the iOS settings also lets Apple give the
+Developer crash reports and aggregated statistics about the use of the App. Crash reports describe
+where in its code the App failed. The Developer uses this information only to find and fix faults in
+the App, on the basis of the Developer's legitimate interest in an App that works (Article 6(1)(f)
+GDPR). It stays in Apple's App Store Connect for the period Apple sets and is governed there by
+Apple's privacy policy.
+
 ## 4. Data stored on the device
 
 The data listed below is stored on the user's device. With iCloud sync turned on, a copy also
@@ -94,14 +107,14 @@ travels as described under *iCloud sync* below. None of it is transmitted to the
 
 | Category | Storage |
 | --- | --- |
-| Records of medicines, food supplements, medical supplies and equipment: names, active substances, strengths, forms, quantities, expiry dates, where each is kept, labels, notes, and the details taken from a patient leaflet | Encrypted app storage |
+| Records of medicines, food supplements, medical supplies and equipment: names, active substances, strengths, forms, a supply's characteristics (such as its size), the codes printed on the pack, quantities, expiry dates, where each is kept, labels, notes, and the details taken from a package leaflet | Encrypted app storage |
 | Collections (the places items are kept) | Encrypted app storage |
 | Courses, schedules, and the journal of taken and skipped doses and of the measurements the user records (such as body temperature or blood pressure) | Encrypted app storage |
 | Photographs of packaging, of the item itself and of its leaflet or instructions | Encrypted files in the App's private storage |
 | Reminder settings and the in-app reminder history | Encrypted app storage |
 | Language, theme and other preferences, and recent searches | Encrypted app storage |
 | With Remedies Plus, the list Siri reads to understand and answer the user (the names, active substances and strengths of the medicines and supplies, their usual amounts and the day's planned times) and the requests Siri leaves for the App | Encrypted files in the App's private storage, excluded from device backups |
-| Whether Remedies Plus has been purchased (a copy kept so the App works offline) and the count of free uses of Smart Scan and Register Fill this month | Encrypted app storage |
+| Whether Remedies Plus is active (a copy kept so the App works offline) and the count of free uses of Smart Scan and Register Fill this month | Encrypted app storage |
 | A reference list of medicines from public registers (for the United States, the FDA's National Drug Code Directory; for Italy, the open data of the Italian Medicines Agency, AIFA; for France, the Base de données publique des médicaments, BDPM; for Spain, the prescription nomenclator of the Spanish Agency of Medicines and Medical Devices, AEMPS; for Switzerland, Swissmedic’s Open Government Data; for Canada, Health Canada’s Drug Product Database, DPD; for Ukraine, the Ministry of Health’s State Register of Medicines, DRLZ, from data.gov.ua; for Poland, the Register of Medicinal Products, RPL, from dane.gov.pl; for the United Kingdom, the NHS Dictionary of Medicines and Devices, dm+d, from NHS TRUD), the same for every user and supplied with the App; it holds no personal data | The App's own files |
 
 **Encryption.** The data is encrypted with a key that is generated on the device and stored in the
@@ -213,7 +226,7 @@ directly in the App:
   in the App, and, while iCloud sync is on, on all the user's devices.
 - **Erasure.** Settings → Reset → *Reset the app* deletes everything the App holds on the device:
   the records, photographs, courses, journal, collections, settings and the working copies in its
-  cache. Two things are kept: the purchase of Remedies Plus, which Apple holds, and the count of
+  cache. Two things are kept: Remedies Plus, which Apple holds, and the count of
   free uses of Smart Scan and Register Fill this month, so that a reset does not restore them. Deleting the App also
   removes its data from the device. After either, the encryption key remains in the iOS Keychain,
   where it can decrypt nothing once the data is gone. With iCloud sync on, a reset turns sync off on
@@ -222,14 +235,17 @@ directly in the App:
   exported archives remain under the user's control.
 - **Rectification.** Any record can be edited in the App. The photographs of deleted
   records are deleted when the App next starts, unless it then holds no records at all; until then
-  they are kept so that a deletion can be undone.
+  they are kept so that a deletion can be undone. When a record is deleted, the user chooses whether
+  its journal entries go with it; entries that are kept hold the record's name, active substance
+  and strength, so that the journal still reads correctly.
 
 Users in the United Kingdom or the European Union also have the right under the GDPR to lodge a
 complaint with a data protection supervisory authority, and to request from the Developer access
 to, rectification, erasure and restriction of processing of personal data the Developer holds about
 them, to object to its processing, and to receive it in a portable format. For the App, these
-rights in practice extend only to correspondence the user has sent to the Developer, as the Developer
-holds no other personal data from the App. For the Website, they also cover the data described in
+rights in practice extend only to correspondence the user has sent to the Developer and to the
+diagnostics and feedback described in Section 3, as the Developer holds no other personal data from
+the App. For the Website, they also cover the data described in
 Section 12.
 
 ## 9. Disclosure to third parties
@@ -242,8 +258,8 @@ The App uses Apple's services where the user chooses them: iCloud for sync, Appl
 (Section 4) and the App Store. Each is provided to the user by Apple under Apple's own terms and
 privacy policy, and what the App keeps in iCloud is encrypted so that Apple cannot read it.
 
-Purchases of Remedies Plus are processed by **Apple**. The App confirms a purchase with Apple on the
-device. The Developer receives from Apple only the sales reports Apple provides to every developer,
+Purchases of Remedies Plus, subscriptions included, are processed by **Apple**. The App confirms a purchase with Apple on the
+device. Of purchases, the Developer receives from Apple only the sales reports Apple provides to every developer,
 which do not identify the purchaser; the Developer does not receive the purchaser's name, payment
 card details or billing address. Apple's processing of that data is governed by Apple's privacy
 policy.

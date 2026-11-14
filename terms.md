@@ -42,12 +42,25 @@ acknowledged before the App can be used.
   classification code for a medicine's substance. These suggestions are compiled without
   verification against any official register and may be wrong, incomplete or out of date, and
   nothing is filled in without the user choosing it.
-- **Register Fill.** The App also holds copies of public medicines registers: for the United States,
-  the National Drug Code Directory of the U.S. Food and Drug Administration (the "FDA"), and for
-  Italy, the open data of the Italian Medicines Agency (Agenzia Italiana del Farmaco, "AIFA"); and for
-  France, the Base de données publique des médicaments ("BDPM"), produced by ANSM, HAS and Assurance Maladie; and for Spain, the prescription nomenclator of the Spanish Agency of
-  Medicines and Medical Devices ("AEMPS"); and for Switzerland, Swissmedic’s Open Government Data; and for Canada, Health Canada’s Drug Product Database ("DPD"); and for Ukraine, the Ministry of Health’s State Register of Medicines ("DRLZ"), from data.gov.ua; and for Poland, the Register of Medicinal Products ("RPL") kept by the Office for Registration of Medicinal Products, Medical Devices and Biocidal Products, from dane.gov.pl, as of the date shown in About → Licences; and for the United Kingdom, the NHS Dictionary of Medicines and Devices ("dm+d") of the NHS Business Services Authority, from NHS TRUD, containing public sector information licensed under the Open Government Licence v3.0. When the
-  user chooses one of its products, the App fills in that product's name, manufacturer, active
+- **Register Fill.** The App also holds copies of public medicines registers (the date of each copy
+  is shown in About → Licences):
+  - for the United States, the National Drug Code Directory of the U.S. Food and Drug
+    Administration (the "FDA");
+  - for Italy, the open data of the Italian Medicines Agency (Agenzia Italiana del Farmaco, "AIFA");
+  - for France, the Base de données publique des médicaments ("BDPM"), produced by ANSM, HAS and
+    Assurance Maladie;
+  - for Spain, the prescription nomenclator of the Spanish Agency of Medicines and Medical Devices
+    ("AEMPS");
+  - for Switzerland, Swissmedic’s Open Government Data;
+  - for Canada, Health Canada’s Drug Product Database ("DPD");
+  - for Ukraine, the Ministry of Health’s State Register of Medicines ("DRLZ"), from data.gov.ua;
+  - for Poland, the Register of Medicinal Products ("RPL") kept by the Office for Registration of
+    Medicinal Products, Medical Devices and Biocidal Products, from dane.gov.pl;
+  - for the United Kingdom, the NHS Dictionary of Medicines and Devices ("dm+d") of the NHS Business
+    Services Authority, from NHS TRUD, containing public sector information licensed under the Open
+    Government Licence v3.0.
+
+  When the user chooses one of a register's products, the App fills in that product's name, manufacturer, active
   substances and strengths (for a supply, its kind), form, routes, unit, package code and package
   size, replacing those fields in the record being added (of its codes, the code the register lists packs by replaces the record's code of that kind, except a barcode, which is added beside the user's; the pack's other codes, such as its ATC code or barcode, are added beside the user's), and
   it may change the record between a medicine and a supply. DPD supplies one entry per DIN and DRLZ one per registration certificate, identifiers shared by pack sizes; a DPD package size must be entered by the user, and a DRLZ one is filled only where the certificate names a single pack. The main fields (name, manufacturer,
@@ -65,7 +78,7 @@ acknowledged before the App can be used.
   the record is saved, and are not changed by a later version of the register. The FDA, AIFA, ANSM, HAS, Assurance Maladie, AEMPS, Swissmedic, Health Canada, the Ministry of Health of Ukraine, the Office for Registration of Medicinal Products, Medical Devices and Biocidal Products, the NHS Business Services Authority and NHS England have neither reviewed nor
   endorsed the App.
   The App does not verify names, active substances, strengths, doses or expiry dates against any
-  source. The packaging or patient leaflet must be consulted before any medicine is taken.
+  source. The packaging or package leaflet must be consulted before any medicine is taken.
 - **Reminders.** Reminders are standard notifications of the operating system, which may delay or
   suppress them, and none are delivered while the device is switched off. Users should take
   particular care with time-critical doses.
@@ -80,19 +93,33 @@ physical packaging.
 
 ## 4. Remedies Plus
 
-Certain features are available only as part of a paid upgrade, Remedies Plus.
+Certain features are available only as part of a paid upgrade, Remedies Plus. It is offered in
+three forms, each with its price shown in the App before you buy:
 
-- Remedies Plus is a **one-time purchase**, not a subscription. It does not renew and does not
-  require cancellation.
+- **A monthly or a yearly subscription.** Payment is charged to your Apple Account when you confirm
+  the purchase. The subscription renews automatically unless you cancel it at least 24 hours before
+  the end of the current period, and the renewal is charged within the 24 hours before that period
+  ends. You can manage or cancel it in your Apple
+  Account settings (on iPhone: Settings → your name → Subscriptions). Cancelling stops the next
+  renewal; Remedies Plus stays active until the end of the period already paid for.
+- **A one-time purchase.** A single payment that unlocks Remedies Plus. It does not renew and needs
+  no cancellation.
 - Payment is processed by **Apple** through the App Store, under Apple's terms. The Developer does
   not process payment details.
 - **Refunds are handled by Apple** in accordance with Apple's refund policy. The Developer is unable
   to issue refunds.
-- A purchase can be restored on a new device at any time, without restriction.
+- A purchase or a subscription can be restored at any time, without restriction, on any device
+  signed in with the Apple Account that made it.
 - The Developer may change the features included in the free version for **future** purchasers.
-  Features already purchased remain available to the purchaser.
-- If a purchase is refunded, the features of Remedies Plus stop, iCloud sync among them. Nothing
-  you have entered is removed.
+  Features included in Remedies Plus when you made a one-time purchase remain available to you.
+- When Remedies Plus ends, because a subscription is cancelled or not renewed and its period is
+  over, or because a purchase is refunded, its features stop, iCloud sync among them. Nothing you
+  have entered is removed.
+- **Test versions.** In a pre-release version distributed through Apple's TestFlight, Remedies Plus
+  may be provided without charge for the duration of the test. It does not carry over to the
+  version on the App Store: when it ends, the features of Remedies Plus stop, iCloud sync among
+  them, and nothing you have entered is removed. A test version may contain faults, and Apple's
+  TestFlight terms also apply.
 
 ## 5. Acceptable use
 

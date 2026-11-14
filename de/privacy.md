@@ -28,8 +28,10 @@ Schlüssel, den der Entwickler nicht besitzt, damit sie die anderen Geräte des 
 (Abschnitt 4). Davon abgesehen stellt die App selbst keine Netzwerkverbindungen her; die einzige
 weitere Netzwerkaktivität im Zusammenhang mit ihr ist der In-App-Kauf über Apple sowie Webseiten und
 E-Mails, die der Nutzer aus ihr heraus öffnet (Abschnitt 3). Sie enthält keine Analyse-, Werbe-
-oder Absturzberichtsdienste. Nichts, was in die App eingegeben wird, wird an den Entwickler
-übermittelt. Der Entwickler hat keinen Zugriff auf diese Daten, weder auf dem Gerät noch in iCloud,
+oder Absturzberichtsdienste. Über Apple erhält der Entwickler Absturzberichte von Nutzern, die das
+erlauben, und das Feedback, das Personen beim Testen einer Vorabversion senden (Abschnitt 3). Abgesehen
+von dem, was ein Tester in solchem Feedback zeigt, gelangt nichts, was in die App eingegeben wird, zum
+Entwickler. Der Entwickler hat keinen Zugriff auf diese Daten, weder auf dem Gerät noch in iCloud,
 und kann sie daher auch nicht weitergeben.
 
 Die Website des Entwicklers, remediesapp.com (die „Website“), ist davon getrennt und wird in
@@ -51,7 +53,8 @@ ist im Impressum veröffentlicht: <https://ivan-davy.github.io/remedies-legal/im
 Der Entwickler verarbeitet die in die App eingegebenen personenbezogenen Daten nicht (siehe
 Abschnitte 3 und 4) und ist daher für diese Daten nicht Verantwortlicher. Verantwortlicher ist der
 Entwickler nur für Daten, die ein Nutzer ihm direkt übermittelt, etwa den Inhalt einer
-Support-E-Mail, sowie für die über die Website verarbeiteten Daten (Abschnitt 12).
+Support-E-Mail, für die Diagnosedaten und das Feedback, die Apple weitergibt (Abschnitt 3), sowie
+für die über die Website verarbeiteten Daten (Abschnitt 12).
 
 ## 2. Geltungsbereich
 
@@ -95,6 +98,18 @@ Die einzige Netzwerkaktivität im Zusammenhang mit der App ist:
   vorausgefüllt. Nichts aus den Einträgen des Nutzers wird
   übernommen, und der Nutzer kann alles davon vor dem Senden ändern oder löschen.
 
+**Testversionen und Diagnosedaten von Apple.** Wer eine Vorabversion der App über Apples Dienst
+TestFlight testet, teilt mit dem Entwickler, was Apples Datenschutzhinweis zu TestFlight beschreibt:
+den Namen oder die E-Mail-Adresse, mit der er teilnimmt, sein Gerät und seine iOS-Version,
+Absturzberichte sowie Feedback und Bildschirmfotos, die er senden möchte. Ein Bildschirmfoto zeigt,
+was gerade auf dem Bildschirm war. Ein Nutzer, der in den iOS-Einstellungen *Mit App-Entwicklern
+teilen* eingeschaltet hat, erlaubt Apple außerdem, dem Entwickler Absturzberichte und
+zusammengefasste Statistiken über die Nutzung der App zu geben. Absturzberichte beschreiben, an
+welcher Stelle ihres Codes die App ausgefallen ist. Der Entwickler verwendet diese Informationen nur,
+um Fehler der App zu finden und zu beheben, auf Grundlage seines berechtigten Interesses an einer
+funktionierenden App (Art. 6 Abs. 1 lit. f DSGVO). Sie verbleiben in Apples App Store Connect für den
+Zeitraum, den Apple festlegt, und unterliegen dort Apples Datenschutzrichtlinie.
+
 ## 4. Auf dem Gerät gespeicherte Daten
 
 Die unten aufgeführten Daten werden auf dem Gerät des Nutzers gespeichert. Bei eingeschalteter
@@ -103,14 +118,14 @@ beschrieben. Keine davon wird an den Entwickler übermittelt.
 
 | Kategorie | Speicherung |
 | --- | --- |
-| Einträge zu Medikamenten, Nahrungsergänzungsmitteln, Verbrauchsmaterial und Geräten: Namen, Wirkstoffe, Wirkstärken, Darreichungsformen, Mengen, Verfallsdaten, Aufbewahrungsorte, Etiketten, Notizen und die aus einer Packungsbeilage übernommenen Angaben | Verschlüsselter App-Speicher |
+| Einträge zu Medikamenten, Nahrungsergänzungsmitteln, Verbrauchsmaterial und Geräten: Namen, Wirkstoffe, Wirkstärken, Darreichungsformen, die Merkmale eines Verbrauchsmaterials (etwa seine Größe), die auf der Packung aufgedruckten Codes, Mengen, Verfallsdaten, Aufbewahrungsorte, Etiketten, Notizen und die aus einer Packungsbeilage übernommenen Angaben | Verschlüsselter App-Speicher |
 | Sammlungen (die Orte, an denen Dinge aufbewahrt werden) | Verschlüsselter App-Speicher |
 | Kuren, Zeitpläne sowie das Journal der eingenommenen und ausgelassenen Dosen und der Messungen, die der Nutzer erfasst (etwa Körpertemperatur oder Blutdruck) | Verschlüsselter App-Speicher |
 | Fotos von Verpackungen, vom Gegenstand selbst und von seiner Packungsbeilage oder Anleitung | Verschlüsselte Dateien im privaten Speicher der App |
 | Erinnerungseinstellungen und der Erinnerungsverlauf in der App | Verschlüsselter App-Speicher |
 | Sprache, Design und andere Einstellungen sowie die letzten Suchanfragen | Verschlüsselter App-Speicher |
 | Mit Remedies Plus die Liste, die Siri liest, um den Nutzer zu verstehen und ihm zu antworten (Namen, Wirkstoffe und Wirkstärken der Medikamente und Verbrauchsmaterialien, ihre übliche Menge und die für den Tag geplanten Uhrzeiten), und die Anfragen, die Siri für die App hinterlässt | Verschlüsselte Dateien im privaten Speicher der App, von Gerätebackups ausgenommen |
-| Ob Remedies Plus gekauft wurde (eine Kopie, damit die App offline funktioniert), und die Zahl der kostenlosen Nutzungen von Smart Scan und Ausfüllen aus dem Register in diesem Monat | Verschlüsselter App-Speicher |
+| Ob Remedies Plus aktiv ist (eine Kopie, damit die App offline funktioniert), und die Zahl der kostenlosen Nutzungen von Smart Scan und Ausfüllen aus dem Register in diesem Monat | Verschlüsselter App-Speicher |
 | Ein Verzeichnis von Arzneimitteln aus öffentlichen Registern (für die Vereinigten Staaten das National Drug Code Directory der FDA; für Italien die offenen Daten der italienischen Arzneimittelbehörde AIFA; für Frankreich die öffentliche Arzneimitteldatenbank Base de données publique des médicaments, BDPM; für Spanien das Verschreibungsverzeichnis (Nomenclátor de prescripción) der spanischen Arzneimittelagentur AEMPS; für die Schweiz die Open Government Data von Swissmedic; für Kanada die Drug Product Database, DPD, von Health Canada; für die Ukraine das staatliche Arzneimittelregister des Gesundheitsministeriums, DRLZ, von data.gov.ua; für Polen das Register der Arzneimittel, RPL, von dane.gov.pl; für das Vereinigte Königreich das NHS Dictionary of Medicines and Devices, dm+d, von NHS TRUD), für alle Nutzer gleich und mit der App geliefert; es enthält keine personenbezogenen Daten | Die eigenen Dateien der App |
 
 **Verschlüsselung.** Die Daten werden mit einem Schlüssel verschlüsselt, der auf dem Gerät erzeugt
@@ -243,7 +258,7 @@ direkt in der App ausgeübt:
   Geräten des Nutzers.
 - **Löschung.** Einstellungen → Zurücksetzen → *App zurücksetzen* löscht alles, was die App auf dem
   Gerät speichert: die Einträge, Fotos, Kuren, das Journal, die Sammlungen, die Einstellungen und
-  die Arbeitskopien in ihrem Cache. Zwei Dinge bleiben erhalten: der Kauf von Remedies Plus, den
+  die Arbeitskopien in ihrem Cache. Zwei Dinge bleiben erhalten: Remedies Plus, das
   Apple verwaltet, und die Zahl der kostenlosen Nutzungen von Smart Scan und Ausfüllen aus dem Register
   in diesem Monat, damit ein Zurücksetzen sie nicht zurückbringt. Auch das Löschen der App entfernt ihre Daten vom
   Gerät. In beiden Fällen bleibt der Verschlüsselungsschlüssel im iOS-Schlüsselbund, wo er nichts
@@ -254,15 +269,18 @@ direkt in der App ausgeübt:
   exportierten Archiven bleiben unter der Kontrolle des Nutzers.
 - **Berichtigung.** Jeder Eintrag kann in der App bearbeitet werden. Die Fotos gelöschter Einträge
   werden beim nächsten Start der App gelöscht, sofern sie dann überhaupt Einträge enthält; bis dahin
-  bleiben sie erhalten, damit das Löschen rückgängig gemacht werden kann.
+  bleiben sie erhalten, damit das Löschen rückgängig gemacht werden kann. Wird ein Eintrag gelöscht,
+  entscheidet der Nutzer, ob seine Journaleinträge mitgelöscht werden; behaltene Journaleinträge
+  enthalten den Namen, den Wirkstoff und die Wirkstärke des Eintrags, damit das Journal weiterhin
+  stimmt.
 
 Nutzer im Vereinigten Königreich oder in der Europäischen Union haben nach der DSGVO außerdem das
 Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, und können vom Entwickler
 Auskunft über die personenbezogenen Daten, die er über sie besitzt, sowie deren Berichtigung,
 Löschung und die Einschränkung ihrer Verarbeitung verlangen, der Verarbeitung widersprechen und die
 Daten in einem übertragbaren Format erhalten. Für die App erstrecken sich diese Rechte in der Praxis
-nur auf Korrespondenz, die der Nutzer an den Entwickler gesendet hat, da der Entwickler aus der App
-keine anderen personenbezogenen Daten besitzt. Für die Website umfassen sie auch die in Abschnitt 12
+nur auf Korrespondenz, die der Nutzer an den Entwickler gesendet hat, und auf die in Abschnitt 3
+beschriebenen Diagnosedaten und das Feedback, da der Entwickler aus der App keine anderen personenbezogenen Daten besitzt. Für die Website umfassen sie auch die in Abschnitt 12
 beschriebenen Daten.
 
 ## 9. Weitergabe an Dritte
@@ -277,8 +295,8 @@ Health, Siri (Abschnitt 4) und den App Store. Jeden davon stellt Apple dem Nutze
 eigenen Bedingungen und Apples Datenschutzrichtlinie bereit, und was die App in iCloud aufbewahrt,
 ist so verschlüsselt, dass Apple es nicht lesen kann.
 
-Käufe von Remedies Plus werden von **Apple** abgewickelt. Die App bestätigt einen Kauf auf dem
-Gerät bei Apple. Der Entwickler erhält von Apple nur die Verkaufsberichte, die Apple jedem
+Käufe von Remedies Plus, Abonnements eingeschlossen, werden von **Apple** abgewickelt. Die App bestätigt einen Kauf auf dem
+Gerät bei Apple. Zu Käufen erhält der Entwickler von Apple nur die Verkaufsberichte, die Apple jedem
 Entwickler bereitstellt und die den Käufer nicht identifizieren; Namen, Zahlungskartendaten oder
 Rechnungsanschrift des Käufers erhält der Entwickler nicht. Für Apples Verarbeitung dieser Daten
 gilt Apples Datenschutzrichtlinie.

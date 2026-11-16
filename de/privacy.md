@@ -8,7 +8,7 @@ lang: de
 # Datenschutzerklärung
 
 **Gültig ab:** 16. August 2026
-**Zuletzt aktualisiert:** 14. November 2026
+**Zuletzt aktualisiert:** 16. November 2026
 
 
 Diese Übersetzung dient Ihrer Information. Maßgeblich ist die
@@ -124,7 +124,6 @@ beschrieben. Keine davon wird an den Entwickler übermittelt.
 | Fotos von Verpackungen, vom Gegenstand selbst und von seiner Packungsbeilage oder Anleitung | Verschlüsselte Dateien im privaten Speicher der App |
 | Erinnerungseinstellungen und der Erinnerungsverlauf in der App | Verschlüsselter App-Speicher |
 | Sprache, Design und andere Einstellungen sowie die letzten Suchanfragen | Verschlüsselter App-Speicher |
-| Mit Remedies Plus die Liste, die Siri liest, um den Nutzer zu verstehen und ihm zu antworten (Namen, Wirkstoffe und Wirkstärken der Medikamente und Verbrauchsmaterialien, ihre übliche Menge und die für den Tag geplanten Uhrzeiten), und die Anfragen, die Siri für die App hinterlässt | Verschlüsselte Dateien im privaten Speicher der App, von Gerätebackups ausgenommen |
 | Ob Remedies Plus aktiv ist (eine Kopie, damit die App offline funktioniert), und die Zahl der kostenlosen Nutzungen von Smart Scan und Ausfüllen aus dem Register in diesem Monat | Verschlüsselter App-Speicher |
 | Ein Verzeichnis von Arzneimitteln aus öffentlichen Registern (für die Vereinigten Staaten das National Drug Code Directory der FDA; für Italien die offenen Daten der italienischen Arzneimittelbehörde AIFA; für Frankreich die öffentliche Arzneimitteldatenbank Base de données publique des médicaments, BDPM; für Spanien das Verschreibungsverzeichnis (Nomenclátor de prescripción) der spanischen Arzneimittelagentur AEMPS; für die Schweiz die Open Government Data von Swissmedic; für Kanada die Drug Product Database, DPD, von Health Canada; für die Ukraine das staatliche Arzneimittelregister des Gesundheitsministeriums, DRLZ, von data.gov.ua; für Polen das Register der Arzneimittel, RPL, von dane.gov.pl; für das Vereinigte Königreich das NHS Dictionary of Medicines and Devices, dm+d, von NHS TRUD), für alle Nutzer gleich und mit der App geliefert; es enthält keine personenbezogenen Daten | Die eigenen Dateien der App |
 
@@ -187,15 +186,6 @@ ausgeschaltet, sobald sie wieder eingeschaltet wird), ebenso eine, die auf einen
 Bereichs geändert wird, den eine Messung haben kann; das Ausschalten der Option oder das
 Zurücksetzen der App löscht dort nichts, und der Nutzer kann die Daten jederzeit in der Health-App
 löschen.
-
-**Siri und Kurzbefehle.** Mit Remedies Plus kann der Nutzer eine Einnahme erfassen oder das
-Hinzufügen eines Gegenstands beginnen, indem er mit Siri spricht oder die Kurzbefehle-App
-verwendet. Damit Siri die Einträge des Nutzers erkennt, gibt die App iOS deren Namen und Wirkstoffe
-und bewahrt die in der Tabelle oben beschriebene Liste auf, die Siri liest, um zu antworten. Um auf
-diese Weise eine Einnahme zu erfassen, muss das Gerät entsperrt sein. Apple erkennt die Sprache,
-und Apples Datenschutzrichtlinie gilt für das, was der Nutzer zu Siri sagt, und dafür, wie iOS die
-übergebenen Namen verwendet. Die App erhält nur die Anfrage und sendet nichts an den Entwickler. Ohne
-Remedies Plus erhält Siri keine Namen.
 
 ## 5. Kamera und Fotomediathek
 
@@ -291,7 +281,7 @@ Analyseanbieter beteiligt. Die von der Website eingesetzten Auftragsverarbeiter 
 genannt.
 
 Die App nutzt Dienste von Apple, wenn der Nutzer sie wählt: iCloud für die Synchronisierung, Apple
-Health, Siri (Abschnitt 4) und den App Store. Jeden davon stellt Apple dem Nutzer nach Apples
+Health und den App Store. Jeden davon stellt Apple dem Nutzer nach Apples
 eigenen Bedingungen und Apples Datenschutzrichtlinie bereit, und was die App in iCloud aufbewahrt,
 ist so verschlüsselt, dass Apple es nicht lesen kann.
 

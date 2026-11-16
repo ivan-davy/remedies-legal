@@ -8,7 +8,7 @@ lang: en
 # Privacy Policy
 
 **Effective date:** 16 August 2026
-**Last updated:** 14 November 2026
+**Last updated:** 16 November 2026
 
 
 ---
@@ -113,7 +113,6 @@ travels as described under *iCloud sync* below. None of it is transmitted to the
 | Photographs of packaging, of the item itself and of its leaflet or instructions | Encrypted files in the App's private storage |
 | Reminder settings and the in-app reminder history | Encrypted app storage |
 | Language, theme and other preferences, and recent searches | Encrypted app storage |
-| With Remedies Plus, the list Siri reads to understand and answer the user (the names, active substances and strengths of the medicines and supplies, their usual amounts and the day's planned times) and the requests Siri leaves for the App | Encrypted files in the App's private storage, excluded from device backups |
 | Whether Remedies Plus is active (a copy kept so the App works offline) and the count of free uses of Smart Scan and Register Fill this month | Encrypted app storage |
 | A reference list of medicines from public registers (for the United States, the FDA's National Drug Code Directory; for Italy, the open data of the Italian Medicines Agency, AIFA; for France, the Base de données publique des médicaments, BDPM; for Spain, the prescription nomenclator of the Spanish Agency of Medicines and Medical Devices, AEMPS; for Switzerland, Swissmedic’s Open Government Data; for Canada, Health Canada’s Drug Product Database, DPD; for Ukraine, the Ministry of Health’s State Register of Medicines, DRLZ, from data.gov.ua; for Poland, the Register of Medicinal Products, RPL, from dane.gov.pl; for the United Kingdom, the NHS Dictionary of Medicines and Devices, dm+d, from NHS TRUD), the same for every user and supplied with the App; it holds no personal data | The App's own files |
 
@@ -165,14 +164,6 @@ Settings. A measurement deleted in the App is deleted from Apple Health too (if 
 the time, when it is next turned on), as is one changed to a value outside the range a measurement
 can have; turning the option off or resetting the App deletes
 nothing there, and the user can delete the data in the Health app at any time.
-
-**Siri and Shortcuts.** With Remedies Plus, the user can log an intake or start adding an item by
-speaking to Siri or through the Shortcuts app. So that Siri can recognise the user's records, the
-App gives iOS their names and active substances, and keeps the list described in the table above,
-which Siri reads to answer. Logging an intake this way requires the device to be unlocked. Apple
-recognises the speech, and Apple's privacy policy governs what the user says to Siri and how iOS
-uses the names it is given. The App receives only the request and sends nothing to the
-Developer. Without Remedies Plus, Siri is given no names.
 
 ## 5. Camera and photo library
 
@@ -254,8 +245,8 @@ The Developer does not sell, rent or otherwise disclose user data, as the Develo
 it. The App involves no processor of the Developer's and no advertising or analytics providers. The
 processors used by the Website are named in Section 12.
 
-The App uses Apple's services where the user chooses them: iCloud for sync, Apple Health, Siri
-(Section 4) and the App Store. Each is provided to the user by Apple under Apple's own terms and
+The App uses Apple's services where the user chooses them: iCloud for sync, Apple Health and the
+App Store. Each is provided to the user by Apple under Apple's own terms and
 privacy policy, and what the App keeps in iCloud is encrypted so that Apple cannot read it.
 
 Purchases of Remedies Plus, subscriptions included, are processed by **Apple**. The App confirms a purchase with Apple on the

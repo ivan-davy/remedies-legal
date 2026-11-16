@@ -8,7 +8,7 @@ lang: en
 # Terms of Use
 
 **Effective date:** 16 August 2026
-**Last updated:** 14 November 2026
+**Last updated:** 16 November 2026
 
 
 ---
@@ -129,7 +129,7 @@ represent it as a medical device or as a source of medical advice.
 ## 6. Availability
 
 The App operates on the user's device and does not depend on any service operated by the
-Developer. iCloud sync, Apple Health, Siri and purchases rely on services Apple provides under its
+Developer. iCloud sync, Apple Health and purchases rely on services Apple provides under its
 own terms, whose availability the Developer does not control. The Developer may cease to publish
 updates, and future versions of iOS may not support the App. Data remains on the device and can be
 exported at any time (Settings → Data).

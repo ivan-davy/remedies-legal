@@ -8,7 +8,7 @@ lang: de
 # Datenschutzerklärung
 
 **Gültig ab:** 16. August 2026
-**Zuletzt aktualisiert:** 16. November 2026
+**Zuletzt aktualisiert:** 30. November 2026
 
 
 Diese Übersetzung dient Ihrer Information. Maßgeblich ist die
@@ -122,6 +122,7 @@ beschrieben. Keine davon wird an den Entwickler übermittelt.
 | Sammlungen (die Orte, an denen Dinge aufbewahrt werden) | Verschlüsselter App-Speicher |
 | Kuren, Zeitpläne sowie das Journal der eingenommenen und ausgelassenen Dosen und der Messungen, die der Nutzer erfasst (etwa Körpertemperatur oder Blutdruck) | Verschlüsselter App-Speicher |
 | Fotos von Verpackungen, vom Gegenstand selbst und von seiner Packungsbeilage oder Anleitung | Verschlüsselte Dateien im privaten Speicher der App |
+| Backups der Einträge, Sammlungen, Kuren, des Journals und der Einstellungen, die die App aufbewahrt (höchstens 20; siehe *Backups* unten) | Verschlüsselte Dateien im privaten Speicher der App |
 | Erinnerungseinstellungen und der Erinnerungsverlauf in der App | Verschlüsselter App-Speicher |
 | Sprache, Design und andere Einstellungen sowie die letzten Suchanfragen | Verschlüsselter App-Speicher |
 | Ob Remedies Plus aktiv ist (eine Kopie, damit die App offline funktioniert), und die Zahl der kostenlosen Nutzungen von Smart Scan und Ausfüllen aus dem Register in diesem Monat | Verschlüsselter App-Speicher |
@@ -141,17 +142,31 @@ Einträge lesen kann; solange die Einträge gesperrt sind (die App ihren Schlüs
 bleiben sie bis zu einem späteren Start. Ein Foto wird nie
 unverschlüsselt gespeichert: Eines, das sich nicht verschlüsseln lässt (etwa weil der Gerätespeicher
 voll ist), wird nicht aufbewahrt, und die App bittet darum, es erneut hinzuzufügen. Auch das zuletzt
-exportierte Archiv (Abschnitt 8) bleibt bis zum nächsten Export im Cache. Der Cache gehört zum
+exportierte Archiv (Abschnitt 8) bleibt bis zum nächsten Export im Cache. Während ein Backup der App
+erstellt, wiederhergestellt oder exportiert wird, durchlaufen seine Daten den Cache unverschlüsselt und
+werden gleich danach gelöscht, spätestens beim nächsten Start. Der Cache gehört zum
 privaten Speicher der App, ist nicht Teil von Gerätebackups und wird durch *App zurücksetzen*
 (Abschnitt 8) geleert.
+
+**Backups.** Die App bewahrt auf dem Gerät bis zu 20 Backups der Einträge, Sammlungen, Kuren, des
+Journals und der Messwerte auf, mit den Erinnerungs- und anderen Einstellungen, die mit ihnen
+wandern (nicht den Erinnerungsverlauf, die letzten Suchen oder den Stand von Remedies Plus): eines am
+Tag, wenn sich die Daten geändert haben, eines, bevor die Daten ersetzt oder mit der Kopie in iCloud
+zusammengeführt werden (durch eine Wiederherstellung, durch die Übernahme der Kopie in iCloud oder
+durch das Zusammenführen beider beim Einschalten der Synchronisierung), und jedes, das der Nutzer
+selbst erstellt. Ein Backup enthält keine eigenen Fotos; ein Foto, auf das ein Backup verweist, bleibt auf
+dem Gerät, solange irgendein Backup darauf verweist. Backups sind mit demselben Schlüssel
+verschlüsselt wie die Daten, werden von der Synchronisierung nicht an iCloud gesendet und sind unter
+Einstellungen → Daten → *Backups* aufgeführt, wo jedes wiederhergestellt, als Archiv exportiert
+(Abschnitt 8) oder gelöscht werden kann.
 
 **Gerätebackups.** Ein iPhone-Backup, ob in iCloud oder auf einem Computer, enthält die Daten der
 App in verschlüsselter Form. Der Schlüssel ist im Schlüsselbund-Teil des Backups enthalten, damit die
 Daten nach einer Wiederherstellung lesbar bleiben. Ein **unverschlüsseltes** Computer-Backup
 überträgt Schlüsselbundeinträge nicht auf ein *anderes* Gerät; wird ein solches Backup auf neuer
 Hardware wiederhergestellt, sind die Daten der App nicht mehr lesbar. Vor dem Wechsel auf ein neues
-Gerät sollte der Nutzer daher entweder ein verschlüsseltes Backup verwenden oder die Daten
-exportieren (siehe Abschnitt 8).
+Gerät sollte der Nutzer daher entweder ein verschlüsseltes Backup verwenden oder in der App ein
+Backup erstellen und es als Archiv exportieren (siehe Abschnitt 8).
 
 **iCloud-Synchronisierung.** Zu Remedies Plus gehört die iCloud-Synchronisierung, die
 ausgeschaltet bleibt, bis der Nutzer sie in den Einstellungen der App einschaltet. Solange sie
@@ -237,18 +252,19 @@ enthält kein Foto.
 Da alle Daten auf dem Gerät liegen und der Entwickler keine davon besitzt, werden die meisten Rechte
 direkt in der App ausgeübt:
 
-- **Auskunft und Datenübertragbarkeit.** Einstellungen → Daten → *Backup exportieren* erstellt ein
-  Zip-Archiv aller Daten in der App, die Einträge im JSON-Format zusammen mit den Fotos von
-  Verpackungen und Packungsbeilagen, und übergibt es an das iOS-Teilen-Menü. Damit es auf jedem
+- **Auskunft und Datenübertragbarkeit.** Unter Einstellungen → Daten → *Backups* erstellt *Exportieren*
+  bei einem Backup ein Zip-Archiv der Daten, wie sie waren, als dieses Backup angelegt wurde, die
+  Einträge im JSON-Format zusammen mit den Fotos von Verpackungen und Packungsbeilagen, und übergibt
+  es an das iOS-Teilen-Menü; *Backup erstellen* liefert vorher eines der Daten, wie sie jetzt sind. Damit es auf jedem
   Gerät geöffnet werden kann, ist das Archiv **nicht** verschlüsselt. Es sollte mit derselben
   Sorgfalt behandelt werden wie die darin enthaltenen Daten und an einem privaten Ort aufbewahrt
-  werden. Die App sendet das Archiv nirgendwohin; wohin es geht, bestimmt der Nutzer. Einstellungen
-  → Daten → *Aus einem Backup wiederherstellen* stellt ein Archiv wieder her und ersetzt dabei die
+  werden. Die App sendet das Archiv nirgendwohin; wohin es geht, bestimmt der Nutzer. *Aus einer
+  Datei wiederherstellen* auf derselben Seite stellt ein Archiv wieder her und ersetzt dabei die
   aktuell in der App vorhandenen Daten, bei eingeschalteter iCloud-Synchronisierung auf allen
   Geräten des Nutzers.
 - **Löschung.** Einstellungen → Zurücksetzen → *App zurücksetzen* löscht alles, was die App auf dem
-  Gerät speichert: die Einträge, Fotos, Kuren, das Journal, die Sammlungen, die Einstellungen und
-  die Arbeitskopien in ihrem Cache. Zwei Dinge bleiben erhalten: Remedies Plus, das
+  Gerät speichert: die Einträge, Fotos, Kuren, das Journal, die Sammlungen, die Einstellungen, die
+  Backups der App und die Arbeitskopien in ihrem Cache. Zwei Dinge bleiben erhalten: Remedies Plus, das
   Apple verwaltet, und die Zahl der kostenlosen Nutzungen von Smart Scan und Ausfüllen aus dem Register
   in diesem Monat, damit ein Zurücksetzen sie nicht zurückbringt. Auch das Löschen der App entfernt ihre Daten vom
   Gerät. In beiden Fällen bleibt der Verschlüsselungsschlüssel im iOS-Schlüsselbund, wo er nichts
@@ -257,9 +273,11 @@ direkt in der App ausgeübt:
   lässt die Kopie in iCloud bestehen, die Einstellungen → Daten → *iCloud-Kopie löschen* löscht
   (Abschnitt 4). Der Entwickler besitzt keine Kopie. Kopien in iCloud, in Gerätebackups oder in
   exportierten Archiven bleiben unter der Kontrolle des Nutzers.
-- **Berichtigung.** Jeder Eintrag kann in der App bearbeitet werden. Die Fotos gelöschter Einträge
-  werden beim nächsten Start der App gelöscht, sofern sie dann überhaupt Einträge enthält; bis dahin
-  bleiben sie erhalten, damit das Löschen rückgängig gemacht werden kann. Wird ein Eintrag gelöscht,
+- **Berichtigung.** Jeder Eintrag kann in der App bearbeitet werden. Ein gelöschter Eintrag bleibt
+  mit seinen Fotos in den Backups der App erhalten, die angelegt wurden, solange es ihn gab, bis diese
+  Backups gelöscht oder durch neuere ersetzt werden (Abschnitt 4). Fotos, auf die weder ein Eintrag
+  noch ein Backup verweist, werden beim nächsten Start der App gelöscht, sofern sie dann überhaupt
+  Einträge enthält; bis dahin bleiben sie erhalten, damit das Löschen rückgängig gemacht werden kann. Wird ein Eintrag gelöscht,
   entscheidet der Nutzer, ob seine Journaleinträge mitgelöscht werden; behaltene Journaleinträge
   enthalten den Namen, den Wirkstoff und die Wirkstärke des Eintrags, damit das Journal weiterhin
   stimmt.

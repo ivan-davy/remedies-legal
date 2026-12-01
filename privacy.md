@@ -8,7 +8,7 @@ lang: en
 # Privacy Policy
 
 **Effective date:** 16 August 2026
-**Last updated:** 16 November 2026
+**Last updated:** 30 November 2026
 
 
 ---
@@ -111,6 +111,7 @@ travels as described under *iCloud sync* below. None of it is transmitted to the
 | Collections (the places items are kept) | Encrypted app storage |
 | Courses, schedules, and the journal of taken and skipped doses and of the measurements the user records (such as body temperature or blood pressure) | Encrypted app storage |
 | Photographs of packaging, of the item itself and of its leaflet or instructions | Encrypted files in the App's private storage |
+| Backups the App keeps of the records, collections, courses, journal and settings (at most 20; see *Backups* below) | Encrypted files in the App's private storage |
 | Reminder settings and the in-app reminder history | Encrypted app storage |
 | Language, theme and other preferences, and recent searches | Encrypted app storage |
 | Whether Remedies Plus is active (a copy kept so the App works offline) and the count of free uses of Smart Scan and Register Fill this month | Encrypted app storage |
@@ -127,15 +128,25 @@ chosen in the App pass through the cache before they are encrypted, and those co
 next time the App starts with its records readable; while the records are locked (the App cannot
 read its key), they wait for a later start. A photograph is never stored unencrypted: one that cannot be encrypted (for
 example, when the device is out of space) is not kept, and the App asks for it again. The last exported archive (Section 8) also stays in the cache until the
-next export. The cache is part of the App's private storage, is not included in device backups, and
+next export. While one of the App's backups is made, restored or exported, its data passes through the
+cache unencrypted and is deleted straight after, or at the latest at the next start. The cache is part of the App's private storage, is not included in device backups, and
 is cleared by *Reset the app* (Section 8).
+
+**Backups.** The App keeps up to 20 backups on the device of the records, collections, courses,
+journal and measurements, with the reminder and other settings that travel with them (not the
+reminder history, recent searches or the Remedies Plus state): one a day when the data has changed,
+one before the data is replaced or merged with the copy in iCloud (by a restore, by replacing it with
+the copy in iCloud, or by merging the two when sync is turned on), and any the user makes. A backup holds no photographs of its own; a photograph a backup
+refers to is kept on the device for as long as any backup refers to it. Backups are encrypted with
+the same key as the data, are not sent to iCloud by sync, and are listed in Settings → Data →
+*Backups*, where each can be restored, exported as an archive (Section 8) or deleted.
 
 **Device backups.** An iPhone backup, whether to iCloud or to a computer, includes the App's data in
 encrypted form. The encryption key is included in the Keychain portion of the backup so that the
 data remains readable after a restore. An **unencrypted** computer backup does not transfer
 Keychain items to a *different* device; if such a backup is restored to new hardware, the App's
 data will be unreadable. Before moving to a new device, the user should either use an encrypted
-backup or export the data (see Section 8).
+backup or create a backup in the App and export it as an archive (see Section 8).
 
 **iCloud sync.** Remedies Plus includes iCloud sync, which is off until the user turns it on in the
 App's settings. While it is on, the App keeps a copy of the records, collections, courses,
@@ -208,25 +219,28 @@ how it is taken, what it needs, the note) stays in the App. A reminder carries n
 As all data is held on the device and the Developer holds none of it, most rights are exercised
 directly in the App:
 
-- **Access and portability.** Settings → Data → *Export a backup* creates a zip archive of all data
-  in the App — the records in JSON format, together with the packaging and leaflet photographs —
-  and passes it to the iOS share sheet. So that it can be opened on any device, the archive is
+- **Access and portability.** In Settings → Data → *Backups*, *Export* on a backup creates a zip
+  archive of the data as it stood when that backup was made — the records in JSON format, together
+  with the packaging and leaflet photographs — and passes it to the iOS share sheet; *Create a
+  backup* first gives one of the data as it is now. So that it can be opened on any device, the archive is
   **not** encrypted. It should be handled with the same care as the data it contains and stored in
   a private location. The App does not send the archive anywhere; its destination is chosen by the
-  user. Settings → Data → *Restore from a backup* restores an archive, replacing the data currently
+  user. *Restore from a file* on the same page restores an archive, replacing the data currently
   in the App, and, while iCloud sync is on, on all the user's devices.
 - **Erasure.** Settings → Reset → *Reset the app* deletes everything the App holds on the device:
-  the records, photographs, courses, journal, collections, settings and the working copies in its
-  cache. Two things are kept: Remedies Plus, which Apple holds, and the count of
+  the records, photographs, courses, journal, collections, settings, the App's backups and the
+  working copies in its cache. Two things are kept: Remedies Plus, which Apple holds, and the count of
   free uses of Smart Scan and Register Fill this month, so that a reset does not restore them. Deleting the App also
   removes its data from the device. After either, the encryption key remains in the iOS Keychain,
   where it can decrypt nothing once the data is gone. With iCloud sync on, a reset turns sync off on
   that device and leaves the copy in iCloud, which Settings → Data → *Delete the iCloud copy* deletes
   (Section 4). The Developer holds no copy. Copies in iCloud, in device backups or in
   exported archives remain under the user's control.
-- **Rectification.** Any record can be edited in the App. The photographs of deleted
-  records are deleted when the App next starts, unless it then holds no records at all; until then
-  they are kept so that a deletion can be undone. When a record is deleted, the user chooses whether
+- **Rectification.** Any record can be edited in the App. A deleted record, with its photographs,
+  remains in the App's backups made while it existed until those backups are deleted or replaced by
+  newer ones (Section 4). Photographs that no record and no backup refers to are deleted when the App
+  next starts, unless it then holds no records at all; until then they are kept so that a deletion
+  can be undone. When a record is deleted, the user chooses whether
   its journal entries go with it; entries that are kept hold the record's name, active substance
   and strength, so that the journal still reads correctly.
 

@@ -8,7 +8,7 @@ lang: en
 # Terms of Use
 
 **Effective date:** 16 August 2026
-**Last updated:** 16 November 2026
+**Last updated:** 19 December 2026
 
 
 ---
@@ -60,25 +60,34 @@ acknowledged before the App can be used.
     Services Authority, from NHS TRUD, containing public sector information licensed under the Open
     Government Licence v3.0.
 
-  When the user chooses one of a register's products, the App fills in that product's name, manufacturer, active
-  substances and strengths (for a supply, its kind), form, routes, unit, package code and package
-  size, replacing those fields in the record being added (of its codes, the code the register lists packs by replaces the record's code of that kind, except a barcode, which is added beside the user's; the pack's other codes, such as its ATC code or barcode, are added beside the user's), and
-  it may change the record between a medicine and a supply. DPD supplies one entry per DIN and DRLZ one per registration certificate, identifiers shared by pack sizes; a DPD package size must be entered by the user, and a DRLZ one is filled only where the certificate names a single pack. The main fields (name, manufacturer,
-  substances and strengths, form or kind, and package code) are marked for the user to check and
-  confirm, and the form asks for that confirmation before the record is saved. A pack scanned
-  with Smart Scan whose barcode the register lists opens that product for the user to choose. The
-  register is taken from its source and adapted by the Developer: names and substance names are taken out of their capitals, the substance with the largest strength is put first, products are sorted into the App's forms
-  and units, some products are left out, and a few listed values are corrected against the
-  product's label; an Italian product's packages are grouped by form and strength, and its
-  strength is read from the package description, or from AIFA's own figure where the description
-  gives none. French composition rows are linked by pharmaceutical element and substance link;
-  where the register lists an active substance and a therapeutic fraction, a strength is copied
-  only if the product name identifies one of those rows unambiguously. Neither the register nor these changes are verified, and a product's details may
-  be out of date, incomplete or wrong. The values are copied once, can be changed by the user before
-  the record is saved, and are not changed by a later version of the register. The FDA, AIFA, ANSM, HAS, Assurance Maladie, AEMPS, Swissmedic, Health Canada, the Ministry of Health of Ukraine, the Office for Registration of Medicinal Products, Medical Devices and Biocidal Products, the NHS Business Services Authority and NHS England have neither reviewed nor
-  endorsed the App.
-  The App does not verify names, active substances, strengths, doses or expiry dates against any
-  source. The packaging or package leaflet must be consulted before any medicine is taken.
+  When the user chooses one of a register's products, the App fills in that product's name,
+  manufacturer, active substances and strengths (for a supply, its kind), form, routes, unit,
+  package code and package size, replacing those fields in the record being added (of its codes, the
+  code the register lists packs by replaces the record's code of that kind, except a barcode, which
+  is added beside the user's; the pack's other codes, such as its ATC code or barcode, are added
+  beside the user's), and it may change the record between a medicine and a supply. DPD supplies one
+  entry per DIN and DRLZ one per registration certificate, identifiers shared by pack sizes; a DPD
+  package size must be entered by the user, and a DRLZ one is filled only where the certificate
+  names a single pack. The main fields (name, manufacturer, substances and strengths, form or kind,
+  and package code) are marked for the user to check and confirm, and the form asks for that
+  confirmation before the record is saved. A pack scanned with Smart Scan whose barcode the register
+  lists opens that product for the user to choose. The register is taken from its source and adapted
+  by the Developer: names and substance names are taken out of their capitals, the substance with
+  the largest strength is put first, products are sorted into the App's forms and units, some
+  products are left out, and a few listed values are corrected against the product's label; an
+  Italian product's packages are grouped by form and strength, and its strength is read from the
+  package description, or from AIFA's own figure where the description gives none. French
+  composition rows are linked by pharmaceutical element and substance link; where the register lists
+  an active substance and a therapeutic fraction, a strength is copied only if the product name
+  identifies one of those rows unambiguously. Neither the register nor these changes are verified,
+  and a product's details may be out of date, incomplete or wrong. The values are copied once, can
+  be changed by the user before the record is saved, and are not changed by a later version of the
+  register. The FDA, AIFA, ANSM, HAS, Assurance Maladie, AEMPS, Swissmedic, Health Canada, the
+  Ministry of Health of Ukraine, the Office for Registration of Medicinal Products, Medical Devices
+  and Biocidal Products, the NHS Business Services Authority and NHS England have neither reviewed
+  nor endorsed the App. The App does not verify names, active substances, strengths, doses or expiry
+  dates against any source. The packaging or package leaflet must be consulted before any medicine
+  is taken.
 - **Reminders.** Reminders are standard notifications of the operating system, which may delay or
   suppress them, and none are delivered while the device is switched off. Users should take
   particular care with time-critical doses.
@@ -88,13 +97,28 @@ acknowledged before the App can be used.
 
 You retain all rights in the content you enter into the App. That content is stored on your device
 and, if you turn on iCloud sync, encrypted in your own iCloud account; it is not transmitted to the
-Developer. The Developer claims no licence over it and has no means of exercising one. You are responsible for the content you enter and for checking it against the
-physical packaging.
+Developer. The Developer claims no licence over it and has no means of exercising one. You are
+responsible for the content you enter and for checking it against the physical packaging.
+
+**Shared collections.** With Remedies Plus you may share a collection with people you invite
+through Apple's iCloud sharing, or join one you are invited to. Each participant needs Remedies
+Plus with iCloud sync on, and each can see, change and delete what is in the collection, notes and
+photographs included. Section 4 of the Privacy Policy describes how it is kept.
+
+- The person who shares a collection chooses whom to invite. The Developer does not see or review
+  the participants or what they add, and each participant is responsible for what they add and
+  change.
+- A collection may contain information about another person. Please make sure you are entitled to
+  share it, for example with that person's agreement or as the carer of a child.
+- Anyone can make a mistake. Check quantities, dates and instructions against the packaging,
+  whoever entered them (Section 2).
+- When a sharing ends, each participant keeps the collection as it was at that moment. The
+  Developer cannot remove it from their devices or restore what a participant has deleted.
 
 ## 4. Remedies Plus
 
 Certain features are available only as part of a paid upgrade, Remedies Plus. It is offered in
-three forms, each with its price shown in the App before you buy:
+the forms below, each with its price shown in the App before you buy:
 
 - **A monthly or a yearly subscription.** Payment is charged to your Apple Account when you confirm
   the purchase. The subscription renews automatically unless you cancel it at least 24 hours before
@@ -102,6 +126,12 @@ three forms, each with its price shown in the App before you buy:
   ends. You can manage or cancel it in your Apple
   Account settings (on iPhone: Settings → your name → Subscriptions). Cancelling stops the next
   renewal; Remedies Plus stays active until the end of the period already paid for.
+- **A monthly or a yearly family subscription.** The terms above apply. While it is active, the
+  members of your Apple family group, up to five besides you, can also use Remedies Plus on their
+  own devices, through Apple's Family Sharing. Apple determines who belongs to the group. If you
+  already have a personal subscription, the family one replaces it, and Apple refunds the unused
+  part under its own rules. A family member's own subscription is not cancelled by yours. A
+  personal subscription and a one-time purchase cover only the person who bought them.
 - **A one-time purchase.** A single payment that unlocks Remedies Plus. It does not renew and needs
   no cancellation.
 - Payment is processed by **Apple** through the App Store, under Apple's terms. The Developer does
@@ -109,12 +139,16 @@ three forms, each with its price shown in the App before you buy:
 - **Refunds are handled by Apple** in accordance with Apple's refund policy. The Developer is unable
   to issue refunds.
 - A purchase or a subscription can be restored at any time, without restriction, on any device
-  signed in with the Apple Account that made it.
+  signed in with the Apple Account that made it or, for a family subscription, with the account of a
+  member of the family group.
 - The Developer may change the features included in the free version for **future** purchasers.
   Features included in Remedies Plus when you made a one-time purchase remain available to you.
 - When Remedies Plus ends, because a subscription is cancelled or not renewed and its period is
   over, or because a purchase is refunded, its features stop, iCloud sync among them. Nothing you
-  have entered is removed.
+  have entered is removed. Remedies Plus also ends for a family member when the purchaser's
+  subscription ends, when the purchaser stops sharing it, or when either leaves the family group. A
+  shared collection then stops updating on your devices and stays there as it was; the other
+  participants can go on using it.
 - **Test versions.** In a pre-release version distributed through Apple's TestFlight, Remedies Plus
   may be provided without charge for the duration of the test. It does not carry over to the
   version on the App Store: when it ends, the features of Remedies Plus stop, iCloud sync among
@@ -124,7 +158,8 @@ three forms, each with its price shown in the App before you buy:
 ## 5. Acceptable use
 
 You must not decompile, resell or redistribute the App, use it for any unlawful purpose, or
-represent it as a medical device or as a source of medical advice.
+represent it as a medical device or as a source of medical advice, or share information about
+another person that you are not entitled to share.
 
 ## 6. Availability
 

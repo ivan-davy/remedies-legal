@@ -20,7 +20,9 @@ The Remedies iOS application (the "App") does not collect personal data.
 The App has no user accounts and no server-side component. Data entered into the App is stored on
 the user's device in encrypted form. If the user turns on iCloud sync (part of Remedies Plus, off by
 default), the App also keeps that data in the user's own iCloud account, encrypted on the device
-with a key the Developer does not hold, so that it reaches the user's other devices (Section 4).
+with a key the Developer does not hold, so that it reaches the user's other devices (Section 4). A
+shared collection, whether the user shares it or joins it, is kept in iCloud so that its participants
+can open it (Section 4, *Shared collections*).
 Apart from that, the App makes no network requests of its own; the only other network activity
 associated with it is Apple's in-app purchase flow, and web pages or emails the user chooses to
 open from it (Section 3). It contains no analytics, advertising or crash-reporting services.
@@ -63,9 +65,9 @@ The Developer does not collect personal data through the App.
 In particular, the App does **not**:
 
 - create user accounts or request a name, email address or telephone number;
-- transmit data entered into the App to the Developer or to any third party; the copy that
-  leaves the device, at the user's request, is the encrypted one kept in the user's own iCloud
-  account while sync is on (Section 4);
+- transmit data entered into the App to the Developer. At the user's request, data leaves the
+  device in two ways: as the encrypted copy kept in the user's own iCloud account while sync is
+  on, and in the shared collections the user starts or joins (Section 4);
 - include analytics, attribution, advertising or crash-reporting software development kits;
 - track users across apps or websites, and for that reason does not request tracking permission;
 - access contacts, location, the calendar or the microphone, or read any data from Apple Health
@@ -73,15 +75,16 @@ In particular, the App does **not**:
 
 The only network activity associated with the App is:
 
-- iCloud sync, while the user has it turned on (Section 4): the App exchanges the encrypted copy of
-  its data with the private database of the user's iCloud account through Apple's CloudKit
-  service, and Apple tells the App of changes with silent notifications, which are not shown;
+- iCloud sync, while the user has it turned on (Section 4): the App exchanges the encrypted copy
+  of its data with the private database of the user's iCloud account, and each shared collection
+  with the iCloud account of the person who shares it, through Apple's CloudKit service. Apple
+  tells the App of changes with silent notifications, which are not shown;
 - Apple's in-app purchase flow (see Section 9);
 - web pages the user chooses to open from the App, shown in Safari inside the App: these legal
-  documents (on GitHub Pages), the ideas board at remedies.fider.io (run by Fider), an Apple
-  support page and the official sources linked in the register credits. Each is subject to the privacy policy of the site that serves it, and the App sends
-  it nothing about the user. The App also opens the App Store when an update is needed to keep
-  syncing;
+  documents (on GitHub Pages), the ideas board at remedies.fider.io (run by Fider), an Apple support
+  page and the official sources linked in the register credits. Each is subject to the privacy
+  policy of the site that serves it, and the App sends it nothing about the user. The App also opens
+  the App Store when an update is needed to keep syncing;
 - emails the user chooses to write from the App, which open in the user's own mail app addressed
   to the Developer. A feedback email is pre-filled, below the space for the user's message, with
   the App's version, the iOS version, the model of the device (for example "iPhone 15 Pro"), the
@@ -122,21 +125,23 @@ iOS Keychain. The App does not transmit the key, and the Developer has no access
 includes it in device backups, as described below. iCloud sync uses a separate key, described
 under *iCloud sync*.
 
-**Working copies.** To show a photograph, iOS needs it decrypted, so the App keeps a limited number of
-decrypted copies in its cache directory; deleting a record deletes its copies. Photographs taken or
-chosen in the App pass through the cache before they are encrypted, and those copies are deleted the
-next time the App starts with its records readable; while the records are locked (the App cannot
-read its key), they wait for a later start. Photographs are stored encrypted: one that cannot be encrypted (for
-example, when the device is out of space) is not kept, and the App asks for it again. The last exported archive (Section 8) also stays in the cache until the
-next export. While one of the App's backups is made, restored or exported, its data passes through the
-cache unencrypted and is deleted straight after, or at the latest at the next start. The cache is part of the App's private storage, is not included in device backups, and
-is cleared by *Reset the app* (Section 8).
+**Working copies.** To show a photograph, iOS needs it decrypted, so the App keeps a limited number
+of decrypted copies in its cache directory; deleting a record deletes its copies. Photographs taken
+or chosen in the App pass through the cache before they are encrypted, and those copies are deleted
+the next time the App starts with its records readable; while the records are locked (the App cannot
+read its key), they wait for a later start. Photographs are stored encrypted: one that cannot be
+encrypted (for example, when the device is out of space) is not kept, and the App asks for it again.
+The last exported archive (Section 8) also stays in the cache until the next export. While one of
+the App's backups is made, restored or exported, its data passes through the cache unencrypted and
+is deleted straight after, or at the latest at the next start. The cache is part of the App's
+private storage, is not included in device backups, and is cleared by *Reset the app* (Section 8).
 
 **Backups.** The App keeps up to 20 backups on the device of the records, collections, courses,
 journal and measurements, with the reminder and other settings that travel with them (not the
 reminder history, recent searches or the Remedies Plus state): one a day when the data has changed,
-one before the data is replaced or merged with the copy in iCloud (by a restore, by replacing it with
-the copy in iCloud, or by merging the two when sync is turned on), and any the user makes. A backup holds no photographs of its own; a photograph a backup
+one before the data is replaced or merged with the copy in iCloud (by a restore, by replacing it
+with the copy in iCloud, or by merging the two when sync is turned on) and before joining a shared
+collection, and any the user makes. A backup holds no photographs of its own; a photograph a backup
 refers to is kept on the device for as long as any backup refers to it. Backups are encrypted with
 the same key as the data, are not sent to iCloud by sync, and are listed in Settings → Data →
 *Backups*, where each can be restored, exported as an archive (Section 8) or deleted.
@@ -152,17 +157,55 @@ backup or create a backup in the App and export it as an archive (see Section 8)
 App's settings. While it is on, the App keeps a copy of the records, collections, courses,
 schedules, journal, photographs and settings in the private database of the user's own iCloud
 account, through Apple's CloudKit service, and brings it to the user's other devices signed in to
-the same account. Two settings stay each device's own: whether reminders are on, and whether they
-show names. Each item is encrypted on the device before it is sent, with a separate key that the
-App creates and keeps in the user's iCloud Keychain, which Apple protects with end-to-end
-encryption. Sync is designed so that the copy can be read only on the user's own devices,
-and the Developer has no access to the user's iCloud account. Some technical details remain visible
-to Apple: how many items there are, their sizes, when each was created or changed, and that some
-carry a file. Each item's name in iCloud is a code that says nothing of what it holds. The copy counts against the user's iCloud
-storage and is held by Apple under the user's iCloud terms. Turning sync off deletes nothing.
-Settings → Data → *Delete the iCloud copy* deletes the copy in iCloud and turns sync off on every device;
-the data on each device stays. Sync also stops when the user signs out of iCloud or Remedies Plus
-is no longer active.
+the same account. Shared collections are kept apart, as described below. Two settings stay each
+device's own: whether reminders are on, and whether they show names. Each item is encrypted on the
+device before it is sent, with a separate key that the App creates and keeps in the user's iCloud
+Keychain, which Apple protects with end-to-end encryption. Sync is designed so that the copy can be
+read only on the user's own devices, and the Developer has no access to the user's iCloud account.
+Some technical details remain visible to Apple: how many items there are, their sizes, when each was
+created or changed, and that some carry a file. Each item's name in iCloud is a code that says
+nothing of what it holds. The copy counts against the user's iCloud storage and is held by Apple
+under the user's iCloud terms. Turning sync off deletes nothing. Settings → Data → *Delete the
+iCloud copy* deletes the copy in iCloud and turns sync off on every device; the data on each device
+stays. Sync also stops when the user signs out of iCloud or Remedies Plus is no longer active.
+
+**Shared collections.** With Remedies Plus and iCloud sync on, the user can share a collection
+with people they invite through Apple's own invitation (for example in Messages or Mail), or join
+one they are invited to. Joining takes an invitation, and nothing is shared until the user asks
+for it.
+
+*What is shared.* The contents of that collection: its records with their details, such as notes,
+photographs, labels, codes, leaflet text and reminder settings for expiry and low stock; their
+packages, quantities and expiry dates; and the collection's name and icon. When a participant logs
+using something from it, the amount and the time are shared as well, so that everyone sees the
+same stock. This includes what was logged since a package was last counted. The App does not show
+who logged it, though participants may be able to tell, and each change carries a technical code
+of the device it was made on. The rest of the journal, courses, schedules, measurements, settings
+and other collections are not shared. Nor is what the user had added to a collection for
+themselves before joining it: that moves to a collection of their own.
+
+*Who can see and change it.* Everyone who has joined can see, change and delete what is in the
+collection, and keeps a copy on their own device. What a person adds to a collection shared by
+someone else is kept in that person's iCloud and stays there if the one who added it leaves.
+People invited later can see it too. The Developer has no access to shared collections.
+
+*Where it is kept.* A shared collection is kept in the iCloud account of the person who shares it
+and counts against that person's iCloud storage. Its records are encrypted on the device before
+they are sent, with a key made for that collection. So that the participants can open them, the
+key is kept in iCloud with the collection, in a field that Apple encrypts. Shared collections are
+therefore covered by iCloud's standard data protection, while the end-to-end encryption described
+above applies to the rest of the user's data in iCloud. To run the sharing, Apple also processes
+the names and Apple Accounts of the participants, which it may show to them, and the title of the
+invitation, which contains the collection's name.
+
+*Ending it.* The person who shares a collection can remove a participant or stop sharing, and a
+participant can leave, at any time, with or without Remedies Plus. Stopping removes the shared
+copy from iCloud. For anyone who has left, the collection stops updating and stays on their device
+as it was, as part of their own data. Copies that other people already have stay with them.
+*Delete the iCloud copy* also ends the sharing of the collections the user shares; it does not take
+the user out of one they have joined. When Remedies Plus ends for a participant, or they turn sync
+off, reset the App or delete it, the collection stops updating on their device and the sharing
+goes on for the others.
 
 **Apple Health.** If the user turns on *Save to Apple Health* in the App's settings (part of
 Remedies Plus), the App writes the measurements the user records in its journal (such as body
@@ -187,8 +230,8 @@ The App requests the following permissions only when a feature that requires the
 
 An existing image is attached through the iOS photo picker, which gives the App only the images the
 user selects and needs no permission. Images obtained in either way are stored in the App's
-encrypted storage. They are not uploaded, except within the encrypted copy kept in the user's
-iCloud when sync is on (Section 4).
+encrypted storage. They are not uploaded, except within the encrypted copy kept in the user's iCloud
+when sync is on, and within a shared collection to its participants (Section 4).
 
 ## 6. Smart Scan
 
@@ -204,15 +247,15 @@ product chosen are not sent to the Developer or to any third party.
 ## 7. Reminders
 
 Reminders are scheduled locally by iOS. The App does not use a push-notification server, and no
-reminder is sent from outside the device. The only notifications that reach the device from
-outside are the silent ones iCloud sends to report a change while sync is on, and they are not
-shown. The content of reminders shown on the lock
-screen is set by the user; by default, a reminder does **not** include the name of the medicine: it
-says only what kind of record it is about (a medicine, a supply, a measurement, equipment), what is
-happening (it is time, it has not been logged, a date is near or has passed, stock is running low or
-has run out) and how many. When the user chooses to show names, a reminder also shows the record's
-name and strength, or the measurement planned, and the time it is planned for; what the user saved with the schedule (the amount,
-how it is taken, what it needs, the note) stays in the App. A reminder carries no photograph.
+reminder is sent from outside the device. The only notifications that reach the device from outside
+are the silent ones iCloud sends to report a change while sync is on, and they are not shown. The
+content of reminders shown on the lock screen is set by the user; by default, a reminder does
+**not** include the name of the medicine: it says only what kind of record it is about (a medicine,
+a supply, a measurement, equipment), what is happening (it is time, it has not been logged, a date
+is near or has passed, stock is running low or has run out) and how many. When the user chooses to
+show names, a reminder also shows the record's name and strength, or the measurement planned, and
+the time it is planned for; what the user saved with the schedule (the amount, how it is taken, what
+it needs, the note) stays in the App. A reminder carries no photograph.
 
 ## 8. Data subject rights
 
@@ -222,20 +265,23 @@ directly in the App:
 - **Access and portability.** In Settings → Data → *Backups*, *Export* on a backup creates a zip
   archive of the data as it stood when that backup was made — the records in JSON format, together
   with the packaging and leaflet photographs — and passes it to the iOS share sheet; *Create a
-  backup* first gives one of the data as it is now. So that it can be opened on any device, the archive is
-  **not** encrypted. It should be handled with the same care as the data it contains and stored in
-  a private location. The App does not send the archive anywhere; its destination is chosen by the
-  user. *Restore from a file* on the same page restores an archive, replacing the data currently
-  in the App, and, while iCloud sync is on, on all the user's devices.
+  backup* first gives one of the data as it is now. So that it can be opened on any device, the
+  archive is **not** encrypted. It should be handled with the same care as the data it contains and
+  stored in a private location. The App does not send the archive anywhere; its destination is
+  chosen by the user. *Restore from a file* on the same page restores an archive, replacing the data
+  currently in the App and, while iCloud sync is on, on all the user's devices. A shared collection
+  is not replaced but fetched again as its participants hold it.
 - **Erasure.** Settings → Reset → *Reset the app* deletes everything the App holds on the device:
   the records, photographs, courses, journal, collections, settings, the App's backups and the
-  working copies in its cache. Two things are kept: Remedies Plus, which Apple holds, and the count of
-  free uses of Smart Scan and Register Fill this month, so that a reset does not restore them. Deleting the App also
-  removes its data from the device. After either, the encryption key remains in the iOS Keychain,
-  where it can decrypt nothing once the data is gone. With iCloud sync on, a reset turns sync off on
-  that device and leaves the copy in iCloud, which Settings → Data → *Delete the iCloud copy* deletes
-  (Section 4). The Developer holds no copy. Copies in iCloud, in device backups or in
-  exported archives remain under the user's control.
+  working copies in its cache. Two things are kept: Remedies Plus, which Apple holds, and the count
+  of free uses of Smart Scan and Register Fill this month, so that a reset does not restore them.
+  Deleting the App also removes its data from the device. After either, the encryption key remains
+  in the iOS Keychain, where it can decrypt nothing once the data is gone. With iCloud sync on, a
+  reset turns sync off on that device and leaves the copy in iCloud, which Settings → Data → *Delete
+  the iCloud copy* deletes (Section 4). The Developer holds no copy. Copies in iCloud, in device
+  backups or in exported archives remain under the user's control. What the participants of a shared
+  collection hold stays with them, and what the user added to a collection someone else shares stays
+  in that person's iCloud.
 - **Rectification.** Any record can be edited in the App. A deleted record, with its photographs,
   remains in the App's backups made while it existed until those backups are deleted or replaced by
   newer ones (Section 4). Photographs that no record and no backup refers to are deleted when the App
@@ -259,28 +305,30 @@ The Developer does not sell, rent or otherwise disclose user data, as the Develo
 it. The App involves no processor of the Developer's and no advertising or analytics providers. The
 processors used by the Website are named in Section 12.
 
-The App uses Apple's services where the user chooses them: iCloud for sync, Apple Health and the
-App Store. Each is provided to the user by Apple under Apple's own terms and
-privacy policy, and what the App keeps in iCloud is encrypted as described in Section 4.
+The App uses Apple's services where the user chooses them: iCloud for sync, Apple Health and the App
+Store. Each is provided to the user by Apple under Apple's own terms and privacy policy, and what
+the App keeps in iCloud is encrypted as described in Section 4. The participants of a shared
+collection receive it from each other through iCloud, not from the Developer.
 
-Purchases of Remedies Plus, subscriptions included, are processed by **Apple**. The App confirms a purchase with Apple on the
-device. Of purchases, the Developer receives from Apple only the sales reports Apple provides to every developer,
-which do not identify the purchaser; the Developer does not receive the purchaser's name, payment
-card details or billing address. Apple's processing of that data is governed by Apple's privacy
-policy.
+Purchases of Remedies Plus, subscriptions included, are processed by **Apple**. The App confirms a
+purchase with Apple on the device. Of purchases, the Developer receives from Apple only the sales
+reports Apple provides to every developer, which do not identify the purchaser; the Developer does
+not receive the purchaser's name, payment card details or billing address. Apple's processing of
+that data is governed by Apple's privacy policy.
 
 ## 10. Children
 
-The App is not directed at children. It is intended as a household organiser, and the information
-in it is entered by the adult using the App.
+The App is not directed at children. It is intended as a household organiser, and the information in
+it is entered by the adult using the App and, in a shared collection, by its participants.
 
 ## 11. Security
 
-Data held by the App is encrypted at rest, and the copy kept in iCloud while sync is on is
-encrypted end-to-end (Section 4); apart from that copy, the App makes no network connections of its
-own. The App runs within the iOS app sandbox, which prevents other apps from reading its files. The remaining
-risks are those common to any data stored on a phone, in particular use of an unlocked device by
-another person and unencrypted computer backups (see Section 4).
+Data held by the App is encrypted at rest, and the copy kept in iCloud while sync is on is encrypted
+end-to-end (Section 4, which also describes how shared collections are kept); apart from sync, the
+App makes no network connections of its own. The App runs within the iOS app sandbox, which prevents
+other apps from reading its files. The remaining risks are those common to any data stored on a
+phone, in particular use of an unlocked device by another person and unencrypted computer backups
+(see Section 4).
 
 ## 12. The Website
 

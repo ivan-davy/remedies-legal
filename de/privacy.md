@@ -8,7 +8,7 @@ lang: de
 # Datenschutzerklärung
 
 **Gültig ab:** 16. August 2026
-**Zuletzt aktualisiert:** 30. November 2026
+**Zuletzt aktualisiert:** 19. Dezember 2026
 
 
 Diese Übersetzung dient Ihrer Information. Maßgeblich ist die
@@ -70,9 +70,9 @@ Der Entwickler erhebt über die App keine personenbezogenen Daten.
 Insbesondere wird die App **nicht**:
 
 - Benutzerkonten anlegen oder nach Namen, E-Mail-Adresse oder Telefonnummer fragen;
-- in die App eingegebene Daten an den Entwickler oder an Dritte übermitteln; die einzige Kopie, die
-  das Gerät verlässt, ist die verschlüsselte im eigenen iCloud-Konto des Nutzers, wenn er die
-  Synchronisierung einschaltet (Abschnitt 4);
+- in die App eingegebene Daten an den Entwickler oder an Dritte übermitteln; die Kopie, die das
+  Gerät auf Wunsch des Nutzers verlässt, ist die verschlüsselte in seinem eigenen iCloud-Konto,
+  solange die Synchronisierung eingeschaltet ist (Abschnitt 4);
 - Software Development Kits für Analyse, Attribution, Werbung oder Absturzberichte enthalten;
 - Nutzer über Apps oder Websites hinweg verfolgen und fragt aus diesem Grund auch nicht nach der
   Erlaubnis zum Tracking;
@@ -84,7 +84,7 @@ Die einzige Netzwerkaktivität im Zusammenhang mit der App ist:
 - die iCloud-Synchronisierung, solange der Nutzer sie eingeschaltet hat (Abschnitt 4): Die App
   tauscht die verschlüsselte Kopie ihrer Daten über Apples Dienst CloudKit mit der privaten
   Datenbank des iCloud-Kontos des Nutzers aus, und Apple meldet der App Änderungen mit stillen
-  Mitteilungen, die nie angezeigt werden;
+  Mitteilungen, die nicht angezeigt werden;
 - der In-App-Kauf über Apple (siehe Abschnitt 9);
 - Webseiten, die der Nutzer aus der App heraus öffnet und die in Safari innerhalb der App angezeigt
   werden: diese Rechtstexte (auf GitHub Pages), die Ideen-Seite unter remedies.fider.io (betrieben
@@ -129,8 +129,8 @@ beschrieben. Keine davon wird an den Entwickler übermittelt.
 | Ein Verzeichnis von Arzneimitteln aus öffentlichen Registern (für die Vereinigten Staaten das National Drug Code Directory der FDA; für Italien die offenen Daten der italienischen Arzneimittelbehörde AIFA; für Frankreich die öffentliche Arzneimitteldatenbank Base de données publique des médicaments, BDPM; für Spanien das Verschreibungsverzeichnis (Nomenclátor de prescripción) der spanischen Arzneimittelagentur AEMPS; für die Schweiz die Open Government Data von Swissmedic; für Kanada die Drug Product Database, DPD, von Health Canada; für die Ukraine das staatliche Arzneimittelregister des Gesundheitsministeriums, DRLZ, von data.gov.ua; für Polen das Register der Arzneimittel, RPL, von dane.gov.pl; für das Vereinigte Königreich das NHS Dictionary of Medicines and Devices, dm+d, von NHS TRUD), für alle Nutzer gleich und mit der App geliefert; es enthält keine personenbezogenen Daten | Die eigenen Dateien der App |
 
 **Verschlüsselung.** Die Daten werden mit einem Schlüssel verschlüsselt, der auf dem Gerät erzeugt
-und im iOS-Schlüsselbund gespeichert wird. Die App übermittelt den Schlüssel nie, und er ist für den
-Entwickler nicht zugänglich. iOS nimmt ihn in Gerätebackups auf, wie unten beschrieben. Die
+und im iOS-Schlüsselbund gespeichert wird. Die App übermittelt den Schlüssel nicht, und der
+Entwickler hat keinen Zugang zu ihm. iOS nimmt ihn in Gerätebackups auf, wie unten beschrieben. Die
 iCloud-Synchronisierung verwendet einen eigenen Schlüssel, der unter *iCloud-Synchronisierung*
 beschrieben ist.
 
@@ -139,8 +139,8 @@ begrenzte Zahl entschlüsselter Kopien in ihrem Cache-Verzeichnis, und das Lösc
 löscht seine Kopien. In der App aufgenommene oder ausgewählte Fotos durchlaufen den Cache, bevor sie
 verschlüsselt werden; diese Kopien werden beim nächsten Start gelöscht, bei dem die App ihre
 Einträge lesen kann; solange die Einträge gesperrt sind (die App ihren Schlüssel nicht lesen kann),
-bleiben sie bis zu einem späteren Start. Ein Foto wird nie
-unverschlüsselt gespeichert: Eines, das sich nicht verschlüsseln lässt (etwa weil der Gerätespeicher
+bleiben sie bis zu einem späteren Start. Fotos werden
+verschlüsselt gespeichert: Eines, das sich nicht verschlüsseln lässt (etwa weil der Gerätespeicher
 voll ist), wird nicht aufbewahrt, und die App bittet darum, es erneut hinzuzufügen. Auch das zuletzt
 exportierte Archiv (Abschnitt 8) bleibt bis zum nächsten Export im Cache. Während ein Backup der App
 erstellt, wiederhergestellt oder exportiert wird, durchlaufen seine Daten den Cache unverschlüsselt und
@@ -177,11 +177,11 @@ Konto angemeldet sind. Zwei Einstellungen bleiben jedem Gerät selbst überlasse
 eingeschaltet sind und ob sie Namen zeigen. Jeder Eintrag wird auf dem Gerät verschlüsselt, bevor er
 gesendet wird, und zwar mit einem eigenen Schlüssel, den die App erzeugt und im
 iCloud-Schlüsselbund des Nutzers aufbewahrt, den Apple mit Ende-zu-Ende-Verschlüsselung schützt.
-Apple speichert nur die verschlüsselten Daten und kann sie nicht lesen; ebenso wenig der
-Entwickler, der keinen Zugang zum iCloud-Konto des Nutzers hat. Was keine Verschlüsselung verbergen
-kann, bleibt für Apple sichtbar: wie viele Einträge es gibt, ihre Größe, wann jeder angelegt oder
-geändert wurde und dass manche eine Datei tragen; der Name jedes Eintrags in iCloud ist ein
-nichtssagender Code. Die Kopie zählt zum iCloud-Speicher des Nutzers und wird von Apple nach den
+Die Synchronisierung ist so angelegt, dass die Kopie nur auf den eigenen Geräten des Nutzers gelesen
+werden kann, und der Entwickler hat keinen Zugang zum iCloud-Konto des Nutzers. Einige technische
+Angaben bleiben für Apple sichtbar: wie viele Einträge es gibt, ihre Größe, wann jeder angelegt oder
+geändert wurde und dass manche eine Datei tragen. Der Name jedes Eintrags in iCloud ist ein Code,
+der nichts über den Inhalt aussagt. Die Kopie zählt zum iCloud-Speicher des Nutzers und wird von Apple nach den
 iCloud-Bedingungen des Nutzers verwahrt. Das Ausschalten der Synchronisierung löscht nichts.
 Einstellungen → Daten → *iCloud-Kopie löschen* löscht die Kopie in iCloud und schaltet die
 Synchronisierung auf allen Geräten aus; die Daten auf jedem Gerät bleiben erhalten. Die
@@ -221,7 +221,7 @@ verschlüsselten Kopie im iCloud-Konto des Nutzers bei eingeschalteter Synchroni
 
 ## 6. Smart Scan
 
-Die Texterkennung auf Verpackungen und Packungsbeilagen erfolgt **vollständig auf dem Gerät**, mit
+Die Texterkennung auf Verpackungen und Packungsbeilagen erfolgt auf dem Gerät, mit
 Apples Texterkennung und Apples Sprachmodell auf dem Gerät. Weder das Bild noch der erkannte Text
 wird zum Lesen irgendwohin gesendet, und keines von beiden wird an den Entwickler oder an Dritte
 gesendet. Ein Foto, das der Nutzer bei einem Eintrag behält, wird wie jedes andere gespeichert
@@ -237,7 +237,7 @@ gesendet.
 Erinnerungen werden von iOS lokal geplant. Die App verwendet keinen Server für Push-Mitteilungen,
 und keine Erinnerung wird von außerhalb des Geräts gesendet. Die einzigen Mitteilungen, die das
 Gerät von außen erreichen, sind die stillen, mit denen iCloud bei eingeschalteter Synchronisierung
-eine Änderung meldet, und sie werden nie angezeigt. Welche Inhalte einer
+eine Änderung meldet, und sie werden nicht angezeigt. Welche Inhalte einer
 Erinnerung auf dem Sperrbildschirm erscheinen, legt der Nutzer fest; standardmäßig enthält eine
 Erinnerung den Namen des Medikaments **nicht**: Sie sagt nur, welche Art von Eintrag betroffen ist (ein
 Medikament, ein Verbrauchsmaterial, eine Messung, ein Gerät), was geschieht (es ist Zeit, etwas wurde
@@ -301,7 +301,7 @@ genannt.
 Die App nutzt Dienste von Apple, wenn der Nutzer sie wählt: iCloud für die Synchronisierung, Apple
 Health und den App Store. Jeden davon stellt Apple dem Nutzer nach Apples
 eigenen Bedingungen und Apples Datenschutzrichtlinie bereit, und was die App in iCloud aufbewahrt,
-ist so verschlüsselt, dass Apple es nicht lesen kann.
+ist verschlüsselt, wie in Abschnitt 4 beschrieben.
 
 Käufe von Remedies Plus, Abonnements eingeschlossen, werden von **Apple** abgewickelt. Die App bestätigt einen Kauf auf dem
 Gerät bei Apple. Zu Käufen erhält der Entwickler von Apple nur die Verkaufsberichte, die Apple jedem

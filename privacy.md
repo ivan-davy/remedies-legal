@@ -8,7 +8,7 @@ lang: en
 # Privacy Policy
 
 **Effective date:** 16 August 2026
-**Last updated:** 30 November 2026
+**Last updated:** 19 December 2026
 
 
 ---
@@ -63,9 +63,9 @@ The Developer does not collect personal data through the App.
 In particular, the App does **not**:
 
 - create user accounts or request a name, email address or telephone number;
-- transmit data entered into the App to the Developer or to any third party; the only copy that
-  leaves the device is the encrypted one kept in the user's own iCloud account when the user turns
-  on sync (Section 4);
+- transmit data entered into the App to the Developer or to any third party; the copy that
+  leaves the device, at the user's request, is the encrypted one kept in the user's own iCloud
+  account while sync is on (Section 4);
 - include analytics, attribution, advertising or crash-reporting software development kits;
 - track users across apps or websites, and for that reason does not request tracking permission;
 - access contacts, location, the calendar or the microphone, or read any data from Apple Health
@@ -75,7 +75,7 @@ The only network activity associated with the App is:
 
 - iCloud sync, while the user has it turned on (Section 4): the App exchanges the encrypted copy of
   its data with the private database of the user's iCloud account through Apple's CloudKit
-  service, and Apple tells the App of changes with silent notifications, which are never shown;
+  service, and Apple tells the App of changes with silent notifications, which are not shown;
 - Apple's in-app purchase flow (see Section 9);
 - web pages the user chooses to open from the App, shown in Safari inside the App: these legal
   documents (on GitHub Pages), the ideas board at remedies.fider.io (run by Fider), an Apple
@@ -118,7 +118,7 @@ travels as described under *iCloud sync* below. None of it is transmitted to the
 | A reference list of medicines from public registers (for the United States, the FDA's National Drug Code Directory; for Italy, the open data of the Italian Medicines Agency, AIFA; for France, the Base de données publique des médicaments, BDPM; for Spain, the prescription nomenclator of the Spanish Agency of Medicines and Medical Devices, AEMPS; for Switzerland, Swissmedic’s Open Government Data; for Canada, Health Canada’s Drug Product Database, DPD; for Ukraine, the Ministry of Health’s State Register of Medicines, DRLZ, from data.gov.ua; for Poland, the Register of Medicinal Products, RPL, from dane.gov.pl; for the United Kingdom, the NHS Dictionary of Medicines and Devices, dm+d, from NHS TRUD), the same for every user and supplied with the App; it holds no personal data | The App's own files |
 
 **Encryption.** The data is encrypted with a key that is generated on the device and stored in the
-iOS Keychain. The App never transmits the key, and it is not accessible to the Developer. iOS
+iOS Keychain. The App does not transmit the key, and the Developer has no access to it. iOS
 includes it in device backups, as described below. iCloud sync uses a separate key, described
 under *iCloud sync*.
 
@@ -126,7 +126,7 @@ under *iCloud sync*.
 decrypted copies in its cache directory; deleting a record deletes its copies. Photographs taken or
 chosen in the App pass through the cache before they are encrypted, and those copies are deleted the
 next time the App starts with its records readable; while the records are locked (the App cannot
-read its key), they wait for a later start. A photograph is never stored unencrypted: one that cannot be encrypted (for
+read its key), they wait for a later start. Photographs are stored encrypted: one that cannot be encrypted (for
 example, when the device is out of space) is not kept, and the App asks for it again. The last exported archive (Section 8) also stays in the cache until the
 next export. While one of the App's backups is made, restored or exported, its data passes through the
 cache unencrypted and is deleted straight after, or at the latest at the next start. The cache is part of the App's private storage, is not included in device backups, and
@@ -155,10 +155,10 @@ account, through Apple's CloudKit service, and brings it to the user's other dev
 the same account. Two settings stay each device's own: whether reminders are on, and whether they
 show names. Each item is encrypted on the device before it is sent, with a separate key that the
 App creates and keeps in the user's iCloud Keychain, which Apple protects with end-to-end
-encryption. Apple stores only the encrypted data and cannot read it; nor can the Developer, who
-has no access to the user's iCloud account. What no encryption can hide remains visible to Apple:
-how many items there are, their sizes, when each was created or changed, and that some carry a
-file; each item's name in iCloud is a meaningless code. The copy counts against the user's iCloud
+encryption. Sync is designed so that the copy can be read only on the user's own devices,
+and the Developer has no access to the user's iCloud account. Some technical details remain visible
+to Apple: how many items there are, their sizes, when each was created or changed, and that some
+carry a file. Each item's name in iCloud is a code that says nothing of what it holds. The copy counts against the user's iCloud
 storage and is held by Apple under the user's iCloud terms. Turning sync off deletes nothing.
 Settings → Data → *Delete the iCloud copy* deletes the copy in iCloud and turns sync off on every device;
 the data on each device stays. Sync also stops when the user signs out of iCloud or Remedies Plus
@@ -192,7 +192,7 @@ iCloud when sync is on (Section 4).
 
 ## 6. Smart Scan
 
-Text recognition on packaging and leaflets is performed **entirely on the device**, using Apple's
+Text recognition on packaging and leaflets is performed on the device, using Apple's
 on-device text recognition and on-device language model. Neither the image nor the recognised text
 is sent anywhere to be read, and neither is sent to the Developer or to any third party. A
 photograph the user keeps with a record is stored like any other (Sections 4 and 5).
@@ -205,7 +205,7 @@ product chosen are not sent to the Developer or to any third party.
 
 Reminders are scheduled locally by iOS. The App does not use a push-notification server, and no
 reminder is sent from outside the device. The only notifications that reach the device from
-outside are the silent ones iCloud sends to report a change while sync is on, and they are never
+outside are the silent ones iCloud sends to report a change while sync is on, and they are not
 shown. The content of reminders shown on the lock
 screen is set by the user; by default, a reminder does **not** include the name of the medicine: it
 says only what kind of record it is about (a medicine, a supply, a measurement, equipment), what is
@@ -261,7 +261,7 @@ processors used by the Website are named in Section 12.
 
 The App uses Apple's services where the user chooses them: iCloud for sync, Apple Health and the
 App Store. Each is provided to the user by Apple under Apple's own terms and
-privacy policy, and what the App keeps in iCloud is encrypted so that Apple cannot read it.
+privacy policy, and what the App keeps in iCloud is encrypted as described in Section 4.
 
 Purchases of Remedies Plus, subscriptions included, are processed by **Apple**. The App confirms a purchase with Apple on the
 device. Of purchases, the Developer receives from Apple only the sales reports Apple provides to every developer,

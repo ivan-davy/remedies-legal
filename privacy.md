@@ -8,7 +8,7 @@ lang: en
 # Privacy Policy
 
 **Effective date:** 16 August 2026
-**Last updated:** 19 December 2026
+**Last updated:** 20 December 2026
 
 
 ---
@@ -88,8 +88,10 @@ The only network activity associated with the App is:
 - emails the user chooses to write from the App, which open in the user's own mail app addressed
   to the Developer. A feedback email is pre-filled, below the space for the user's message, with
   the App's version, the iOS version, the model of the device (for example "iPhone 15 Pro"), the
-  App's language and whether Remedies Plus is active.
-  Nothing from the user's records is included, and the user can change or delete any of it before
+  App's language and whether Remedies Plus is active. If the App failed within the last 30 days,
+  the email also holds the date and version, the technical description of the last error and where
+  in the App's code it occurred. The App keeps this on the device and does not send it by itself.
+  The user's records are not added to the email, and the user can change or delete any of it before
   sending.
 
 **Test versions and Apple's diagnostics.** A person who tests a pre-release version of the App
@@ -121,9 +123,11 @@ travels as described under *iCloud sync* below. None of it is transmitted to the
 | A reference list of medicines from public registers (for the United States, the FDA's National Drug Code Directory; for Italy, the open data of the Italian Medicines Agency, AIFA; for France, the Base de données publique des médicaments, BDPM; for Spain, the prescription nomenclator of the Spanish Agency of Medicines and Medical Devices, AEMPS; for Switzerland, Swissmedic’s Open Government Data; for Canada, Health Canada’s Drug Product Database, DPD; for Ukraine, the Ministry of Health’s State Register of Medicines, DRLZ, from data.gov.ua; for Poland, the Register of Medicinal Products, RPL, from dane.gov.pl; for the United Kingdom, the NHS Dictionary of Medicines and Devices, dm+d, from NHS TRUD), the same for every user and supplied with the App; it holds no personal data | The App's own files |
 
 **Encryption.** The data is encrypted with a key that is generated on the device and stored in the
-iOS Keychain. The App does not transmit the key, and the Developer has no access to it. iOS
-includes it in device backups, as described below. iCloud sync uses a separate key, described
-under *iCloud sync*.
+iOS Keychain. So that the data can be opened on a new device, the App also places a copy of the key
+in the user's iCloud Keychain. If the user has iCloud Keychain turned on, Apple brings that copy to
+the user's other devices, protected with end-to-end encryption; otherwise it stays on the device.
+The Developer has no access to the key. iCloud sync uses a separate key, described under
+*iCloud sync*.
 
 **Working copies.** To show a photograph, iOS needs it decrypted, so the App keeps a limited number
 of decrypted copies in its cache directory; deleting a record deletes its copies. Photographs taken
@@ -147,11 +151,12 @@ the same key as the data, are not sent to iCloud by sync, and are listed in Sett
 *Backups*, where each can be restored, exported as an archive (Section 8) or deleted.
 
 **Device backups.** An iPhone backup, whether to iCloud or to a computer, includes the App's data in
-encrypted form. The encryption key is included in the Keychain portion of the backup so that the
-data remains readable after a restore. An **unencrypted** computer backup does not transfer
-Keychain items to a *different* device; if such a backup is restored to new hardware, the App's
-data will be unreadable. Before moving to a new device, the user should either use an encrypted
-backup or create a backup in the App and export it as an archive (see Section 8).
+encrypted form. An **encrypted** computer backup carries the key as well. A backup in iCloud, or an
+unencrypted one on a computer, returns the key only to the device it was made on; on a *different*
+device the App takes the key from the user's iCloud Keychain, and without it the App's data will be
+unreadable there. Before moving to a new device, the user should therefore check that iCloud
+Keychain is turned on, use an encrypted backup, or create a backup in the App and export it as an
+archive (see Section 8).
 
 **iCloud sync.** Remedies Plus includes iCloud sync, which is off until the user turns it on in the
 App's settings. While it is on, the App keeps a copy of the records, collections, courses,
@@ -276,7 +281,10 @@ directly in the App:
   working copies in its cache. Two things are kept: Remedies Plus, which Apple holds, and the count
   of free uses of Smart Scan and Register Fill this month, so that a reset does not restore them.
   Deleting the App also removes its data from the device. After either, the encryption key remains
-  in the iOS Keychain, where it can decrypt nothing once the data is gone. With iCloud sync on, a
+  in the iOS Keychain and its copy in the user's iCloud Keychain, where they can decrypt only a
+  device backup made earlier. When the user signs out of iCloud or changes their Apple Account while
+  iCloud sync is on, the App asks whether to keep the data on the device; *Delete* removes the
+  records, the photographs and the App's backups. With iCloud sync on, a
   reset turns sync off on that device and leaves the copy in iCloud, which Settings → Data → *Delete
   the iCloud copy* deletes (Section 4). The Developer holds no copy. Copies in iCloud, in device
   backups or in exported archives remain under the user's control. What the participants of a shared

@@ -8,7 +8,7 @@ lang: de
 # Datenschutzerklärung
 
 **Gültig ab:** 16. August 2026
-**Zuletzt aktualisiert:** 19. Dezember 2026
+**Zuletzt aktualisiert:** 20. Dezember 2026
 
 
 Diese Übersetzung dient Ihrer Information. Maßgeblich ist die
@@ -100,8 +100,11 @@ Die einzige Netzwerkaktivität im Zusammenhang mit der App ist:
   Entwickler adressiert geöffnet werden. Eine Feedback-E-Mail ist unterhalb des Platzes für die
   Nachricht des Nutzers mit der Version der App, der iOS-Version, dem Modell des Geräts (zum
   Beispiel „iPhone 15 Pro“), der Sprache der App und der Angabe, ob Remedies Plus aktiv ist,
-  vorausgefüllt. Nichts aus den Einträgen des Nutzers wird
-  übernommen, und der Nutzer kann alles davon vor dem Senden ändern oder löschen.
+  vorausgefüllt. Ist in den letzten 30 Tagen ein Fehler in der App aufgetreten, enthält die E-Mail
+  außerdem Datum und Version, die technische Beschreibung des letzten Fehlers und die Stelle im Code
+  der App, an der er auftrat. Die App bewahrt diese Angaben auf dem Gerät auf und sendet sie nicht
+  von selbst. Die Einträge des Nutzers werden nicht in die E-Mail übernommen, und der Nutzer kann
+  alles davon vor dem Senden ändern oder löschen.
 
 **Testversionen und Diagnosedaten von Apple.** Wer eine Vorabversion der App über Apples Dienst
 TestFlight testet, teilt mit dem Entwickler, was Apples Datenschutzhinweis zu TestFlight beschreibt:
@@ -134,10 +137,12 @@ beschrieben. Keine davon wird an den Entwickler übermittelt.
 | Ein Verzeichnis von Arzneimitteln aus öffentlichen Registern (für die Vereinigten Staaten das National Drug Code Directory der FDA; für Italien die offenen Daten der italienischen Arzneimittelbehörde AIFA; für Frankreich die öffentliche Arzneimitteldatenbank Base de données publique des médicaments, BDPM; für Spanien das Verschreibungsverzeichnis (Nomenclátor de prescripción) der spanischen Arzneimittelagentur AEMPS; für die Schweiz die Open Government Data von Swissmedic; für Kanada die Drug Product Database, DPD, von Health Canada; für die Ukraine das staatliche Arzneimittelregister des Gesundheitsministeriums, DRLZ, von data.gov.ua; für Polen das Register der Arzneimittel, RPL, von dane.gov.pl; für das Vereinigte Königreich das NHS Dictionary of Medicines and Devices, dm+d, von NHS TRUD), für alle Nutzer gleich und mit der App geliefert; es enthält keine personenbezogenen Daten | Die eigenen Dateien der App |
 
 **Verschlüsselung.** Die Daten werden mit einem Schlüssel verschlüsselt, der auf dem Gerät erzeugt
-und im iOS-Schlüsselbund gespeichert wird. Die App übermittelt den Schlüssel nicht, und der
-Entwickler hat keinen Zugang zu ihm. iOS nimmt ihn in Gerätebackups auf, wie unten beschrieben. Die
-iCloud-Synchronisierung verwendet einen eigenen Schlüssel, der unter *iCloud-Synchronisierung*
-beschrieben ist.
+und im iOS-Schlüsselbund gespeichert wird. Damit sich die Daten auf einem neuen Gerät öffnen lassen,
+legt die App außerdem eine Kopie des Schlüssels im iCloud-Schlüsselbund des Nutzers ab. Hat der
+Nutzer den iCloud-Schlüsselbund eingeschaltet, bringt Apple diese Kopie Ende-zu-Ende-verschlüsselt
+auf die anderen Geräte des Nutzers; andernfalls bleibt sie auf dem Gerät. Der Entwickler hat keinen
+Zugang zu dem Schlüssel. Die iCloud-Synchronisierung verwendet einen eigenen Schlüssel, der unter
+*iCloud-Synchronisierung* beschrieben ist.
 
 **Arbeitskopien.** Um ein Foto anzuzeigen, braucht iOS es entschlüsselt; die App hält deshalb eine
 begrenzte Zahl entschlüsselter Kopien in ihrem Cache-Verzeichnis, und das Löschen eines Eintrags
@@ -167,12 +172,13 @@ aufgeführt, wo jedes wiederhergestellt, als Archiv exportiert (Abschnitt 8) ode
 kann.
 
 **Gerätebackups.** Ein iPhone-Backup, ob in iCloud oder auf einem Computer, enthält die Daten der
-App in verschlüsselter Form. Der Schlüssel ist im Schlüsselbund-Teil des Backups enthalten, damit die
-Daten nach einer Wiederherstellung lesbar bleiben. Ein **unverschlüsseltes** Computer-Backup
-überträgt Schlüsselbundeinträge nicht auf ein *anderes* Gerät; wird ein solches Backup auf neuer
-Hardware wiederhergestellt, sind die Daten der App nicht mehr lesbar. Vor dem Wechsel auf ein neues
-Gerät sollte der Nutzer daher entweder ein verschlüsseltes Backup verwenden oder in der App ein
-Backup erstellen und es als Archiv exportieren (siehe Abschnitt 8).
+App in verschlüsselter Form. Ein **verschlüsseltes** Computer-Backup enthält auch den Schlüssel. Ein
+Backup in iCloud oder ein unverschlüsseltes auf einem Computer gibt den Schlüssel nur dem Gerät
+zurück, auf dem es erstellt wurde; auf einem *anderen* Gerät nimmt die App den Schlüssel aus dem
+iCloud-Schlüsselbund des Nutzers, und ohne ihn sind die Daten der App dort nicht lesbar. Vor dem
+Wechsel auf ein neues Gerät sollte der Nutzer daher prüfen, ob der iCloud-Schlüsselbund eingeschaltet
+ist, ein verschlüsseltes Backup verwenden oder in der App ein Backup erstellen und es als Archiv
+exportieren (siehe Abschnitt 8).
 
 **iCloud-Synchronisierung.** Zu Remedies Plus gehört die iCloud-Synchronisierung, die ausgeschaltet
 bleibt, bis der Nutzer sie in den Einstellungen der App einschaltet. Solange sie eingeschaltet ist,
@@ -315,9 +321,12 @@ direkt in der App ausgeübt:
   Backups der App und die Arbeitskopien in ihrem Cache. Zwei Dinge bleiben erhalten: Remedies Plus,
   das Apple verwaltet, und die Zahl der kostenlosen Nutzungen von Smart Scan und Ausfüllen aus dem
   Register in diesem Monat, damit ein Zurücksetzen sie nicht zurückbringt. Auch das Löschen der App
-  entfernt ihre Daten vom Gerät. In beiden Fällen bleibt der Verschlüsselungsschlüssel im
-  iOS-Schlüsselbund, wo er nichts mehr entschlüsseln kann, sobald die Daten gelöscht sind. Bei
-  eingeschalteter iCloud-Synchronisierung schaltet ein Zurücksetzen die Synchronisierung auf diesem
+  entfernt ihre Daten vom Gerät. In beiden Fällen bleiben der Verschlüsselungsschlüssel im
+  iOS-Schlüsselbund und seine Kopie im iCloud-Schlüsselbund des Nutzers, wo sie nur noch ein früher
+  erstelltes Gerätebackup entschlüsseln können. Meldet sich der Nutzer bei eingeschalteter
+  iCloud-Synchronisierung von iCloud ab oder wechselt er seinen Apple Account, fragt die App, ob die
+  Daten auf dem Gerät bleiben sollen; *Löschen* entfernt die Einträge, die Fotos und die Backups der
+  App. Bei eingeschalteter iCloud-Synchronisierung schaltet ein Zurücksetzen die Synchronisierung auf diesem
   Gerät aus und lässt die Kopie in iCloud bestehen, die Einstellungen → Daten → *iCloud-Kopie
   löschen* löscht (Abschnitt 4). Der Entwickler besitzt keine Kopie. Kopien in iCloud, in
   Gerätebackups oder in exportierten Archiven bleiben unter der Kontrolle des Nutzers. Was die

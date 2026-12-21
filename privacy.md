@@ -8,7 +8,7 @@ lang: en
 # Privacy Policy
 
 **Effective date:** 16 August 2026
-**Last updated:** 20 December 2026
+**Last updated:** 21 December 2026
 
 
 ---
@@ -88,9 +88,11 @@ The only network activity associated with the App is:
 - emails the user chooses to write from the App, which open in the user's own mail app addressed
   to the Developer. A feedback email is pre-filled, below the space for the user's message, with
   the App's version, the iOS version, the model of the device (for example "iPhone 15 Pro"), the
-  App's language and whether Remedies Plus is active. If the App failed within the last 30 days,
-  the email also holds the date and version, the technical description of the last error and where
-  in the App's code it occurred. The App keeps this on the device and does not send it by itself.
+  App's language and whether Remedies Plus is active. If the App, or an action
+  in it, failed within the last 30 days, the email also contains a technical record of the most
+  recent failures: the date and time, the App's version, a code identifying the action and the cause,
+  the technical description of the error and the place in the App's code where it occurred. The App
+  keeps this record on the device and does not send it by itself.
   The user's records are not added to the email, and the user can change or delete any of it before
   sending.
 

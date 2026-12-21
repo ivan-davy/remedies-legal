@@ -8,7 +8,7 @@ lang: de
 # Datenschutzerklärung
 
 **Gültig ab:** 16. August 2026
-**Zuletzt aktualisiert:** 20. Dezember 2026
+**Zuletzt aktualisiert:** 21. Dezember 2026
 
 
 Diese Übersetzung dient Ihrer Information. Maßgeblich ist die
@@ -100,10 +100,11 @@ Die einzige Netzwerkaktivität im Zusammenhang mit der App ist:
   Entwickler adressiert geöffnet werden. Eine Feedback-E-Mail ist unterhalb des Platzes für die
   Nachricht des Nutzers mit der Version der App, der iOS-Version, dem Modell des Geräts (zum
   Beispiel „iPhone 15 Pro“), der Sprache der App und der Angabe, ob Remedies Plus aktiv ist,
-  vorausgefüllt. Ist in den letzten 30 Tagen ein Fehler in der App aufgetreten, enthält die E-Mail
-  außerdem Datum und Version, die technische Beschreibung des letzten Fehlers und die Stelle im Code
-  der App, an der er auftrat. Die App bewahrt diese Angaben auf dem Gerät auf und sendet sie nicht
-  von selbst. Die Einträge des Nutzers werden nicht in die E-Mail übernommen, und der Nutzer kann
+  vorausgefüllt. Ist in den letzten 30 Tagen die App oder eine Aktion in ihr fehlgeschlagen, enthält
+  die E-Mail außerdem eine technische Aufzeichnung der letzten Fehler: Datum und Uhrzeit, die Version
+  der App, einen Code, der die Aktion und die Ursache bezeichnet, die technische Beschreibung des
+  Fehlers und die Stelle im Code der App, an der er auftrat. Die App bewahrt diese Aufzeichnung auf
+  dem Gerät auf und sendet sie nicht von selbst. Die Einträge des Nutzers werden nicht in die E-Mail übernommen, und der Nutzer kann
   alles davon vor dem Senden ändern oder löschen.
 
 **Testversionen und Diagnosedaten von Apple.** Wer eine Vorabversion der App über Apples Dienst

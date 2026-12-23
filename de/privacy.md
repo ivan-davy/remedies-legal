@@ -129,9 +129,9 @@ beschrieben. Keine davon wird an den Entwickler übermittelt.
 | --- | --- |
 | Einträge zu Medikamenten, Nahrungsergänzungsmitteln, Verbrauchsmaterial und Geräten: Namen, Wirkstoffe, Wirkstärken, Darreichungsformen, die Merkmale eines Verbrauchsmaterials (etwa seine Größe), die auf der Packung aufgedruckten Codes, Mengen, Verfallsdaten, Aufbewahrungsorte, Etiketten, Notizen und die aus einer Packungsbeilage übernommenen Angaben | Verschlüsselter App-Speicher |
 | Sammlungen (die Orte, an denen Dinge aufbewahrt werden) | Verschlüsselter App-Speicher |
-| Kuren, Zeitpläne sowie das Journal der eingenommenen und ausgelassenen Dosen und der Messungen, die der Nutzer erfasst (etwa Körpertemperatur oder Blutdruck) | Verschlüsselter App-Speicher |
+| Einnahmepläne, Zeitpläne sowie das Journal der eingenommenen und ausgelassenen Dosen und der Messungen, die der Nutzer erfasst (etwa Körpertemperatur oder Blutdruck) | Verschlüsselter App-Speicher |
 | Fotos von Verpackungen, vom Gegenstand selbst und von seiner Packungsbeilage oder Anleitung | Verschlüsselte Dateien im privaten Speicher der App |
-| Backups der Einträge, Sammlungen, Kuren, des Journals und der Einstellungen, die die App aufbewahrt (höchstens 20; siehe *Backups* unten) | Verschlüsselte Dateien im privaten Speicher der App |
+| Backups der Einträge, Sammlungen, Einnahmepläne, des Journals und der Einstellungen, die die App aufbewahrt (höchstens 20; siehe *Backups* unten) | Verschlüsselte Dateien im privaten Speicher der App |
 | Erinnerungseinstellungen und der Erinnerungsverlauf in der App | Verschlüsselter App-Speicher |
 | Sprache, Design und andere Einstellungen sowie die letzten Suchanfragen | Verschlüsselter App-Speicher |
 | Ob Remedies Plus aktiv ist (eine Kopie, damit die App offline funktioniert), und die Zahl der kostenlosen Nutzungen von Smart Scan und Ausfüllen aus dem Register in diesem Monat | Verschlüsselter App-Speicher |
@@ -159,7 +159,7 @@ werden gleich danach gelöscht, spätestens beim nächsten Start. Der Cache geh�
 privaten Speicher der App, ist nicht Teil von Gerätebackups und wird durch *App zurücksetzen*
 (Abschnitt 8) geleert.
 
-**Backups.** Die App bewahrt auf dem Gerät bis zu 20 Backups der Einträge, Sammlungen, Kuren, des
+**Backups.** Die App bewahrt auf dem Gerät bis zu 20 Backups der Einträge, Sammlungen, Einnahmepläne, des
 Journals und der Messwerte auf, mit den Erinnerungs- und anderen Einstellungen, die mit ihnen
 wandern (nicht den Erinnerungsverlauf, die letzten Suchen oder den Stand von Remedies Plus): eines
 am Tag, wenn sich die Daten geändert haben, eines, bevor die Daten ersetzt oder mit der Kopie in
@@ -183,7 +183,7 @@ exportieren (siehe Abschnitt 8).
 
 **iCloud-Synchronisierung.** Zu Remedies Plus gehört die iCloud-Synchronisierung, die ausgeschaltet
 bleibt, bis der Nutzer sie in den Einstellungen der App einschaltet. Solange sie eingeschaltet ist,
-bewahrt die App über Apples Dienst CloudKit eine Kopie der Einträge, Sammlungen, Kuren, Zeitpläne,
+bewahrt die App über Apples Dienst CloudKit eine Kopie der Einträge, Sammlungen, Einnahmepläne, Zeitpläne,
 des Journals, der Fotos und der Einstellungen in der privaten Datenbank des eigenen iCloud-Kontos
 des Nutzers auf und bringt sie auf seine anderen Geräte, die mit demselben Konto angemeldet sind.
 Geteilte Sammlungen werden davon getrennt aufbewahrt, wie unten beschrieben. Zwei Einstellungen
@@ -213,7 +213,7 @@ Erfasst ein Teilnehmer, dass er etwas daraus verwendet hat, werden auch Menge un
 damit alle denselben Bestand sehen. Das schließt ein, was seit der letzten Zählung einer Packung
 erfasst wurde. Die App zeigt nicht, wer es erfasst hat, die Teilnehmer können es aber unter
 Umständen erkennen, und jede Änderung trägt einen technischen Code des Geräts, auf dem sie gemacht
-wurde. Der übrige Inhalt des Journals, Kuren, Zeitpläne, Messwerte, Einstellungen und andere
+wurde. Der übrige Inhalt des Journals, Einnahmepläne, Zeitpläne, Messwerte, Einstellungen und andere
 Sammlungen werden nicht geteilt. Ebenso wenig das, was der Nutzer vor dem Beitritt für sich selbst
 zu einer Sammlung hinzugefügt hatte: Es kommt in eine eigene Sammlung.
 
@@ -318,7 +318,7 @@ direkt in der App ausgeübt:
   iCloud-Synchronisierung auf allen Geräten des Nutzers. Eine geteilte Sammlung wird nicht ersetzt,
   sondern so neu geladen, wie ihre Teilnehmer sie haben.
 - **Löschung.** Einstellungen → Zurücksetzen → *App zurücksetzen* löscht alles, was die App auf dem
-  Gerät speichert: die Einträge, Fotos, Kuren, das Journal, die Sammlungen, die Einstellungen, die
+  Gerät speichert: die Einträge, Fotos, Einnahmepläne, das Journal, die Sammlungen, die Einstellungen, die
   Backups der App und die Arbeitskopien in ihrem Cache. Zwei Dinge bleiben erhalten: Remedies Plus,
   das Apple verwaltet, und die Zahl der kostenlosen Nutzungen von Smart Scan und Ausfüllen aus dem
   Register in diesem Monat, damit ein Zurücksetzen sie nicht zurückbringt. Auch das Löschen der App

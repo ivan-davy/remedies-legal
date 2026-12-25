@@ -8,7 +8,7 @@ lang: de
 # Datenschutzerklärung
 
 **Gültig ab:** 16. August 2026
-**Zuletzt aktualisiert:** 21. Dezember 2026
+**Zuletzt aktualisiert:** 26. Dezember 2026
 
 
 Diese Übersetzung dient Ihrer Information. Maßgeblich ist die
@@ -27,9 +27,10 @@ diese Daten außerdem im eigenen iCloud-Konto des Nutzers auf, auf dem Gerät ve
 Schlüssel, den der Entwickler nicht besitzt, damit sie die anderen Geräte des Nutzers erreichen
 (Abschnitt 4). Eine geteilte Sammlung, die der Nutzer teilt oder der er beitritt, liegt in iCloud,
 damit ihre Teilnehmer sie öffnen können (Abschnitt 4, *Geteilte Sammlungen*). Davon abgesehen stellt
-die App selbst keine Netzwerkverbindungen her; die einzige weitere Netzwerkaktivität im Zusammenhang
-mit ihr ist der In-App-Kauf über Apple sowie Webseiten und E-Mails, die der Nutzer aus ihr heraus
-öffnet (Abschnitt 3). Sie enthält keine Analyse-, Werbe- oder Absturzberichtsdienste. Über Apple
+die App selbst eine einzige Netzwerkanfrage: Sie fragt das eigene iCloud-Konto des Nutzers, ob dort
+eine Kopie der Daten der App liegt, und übermittelt dabei keine in die App eingegebenen Daten
+(Abschnitt 3). Die einzige weitere Netzwerkaktivität im Zusammenhang mit der App ist der In-App-Kauf
+über Apple sowie Webseiten und E-Mails, die der Nutzer aus ihr heraus öffnet (Abschnitt 3). Sie enthält keine Analyse-, Werbe- oder Absturzberichtsdienste. Über Apple
 erhält der Entwickler Absturzberichte von Nutzern, die das erlauben, und das Feedback, das Personen
 beim Testen einer Vorabversion senden (Abschnitt 3). Abgesehen von dem, was ein Tester in solchem
 Feedback zeigt, gelangt nichts, was in die App eingegeben wird, zum Entwickler. Der Entwickler hat
@@ -72,10 +73,14 @@ Der Entwickler erhebt über die App keine personenbezogenen Daten.
 Insbesondere wird die App **nicht**:
 
 - Benutzerkonten anlegen oder nach Namen, E-Mail-Adresse oder Telefonnummer fragen;
-- in die App eingegebene Daten an den Entwickler übermitteln. Auf Wunsch des Nutzers verlassen Daten
-  das Gerät auf zwei Wegen: als verschlüsselte Kopie in seinem eigenen iCloud-Konto, solange die
-  Synchronisierung eingeschaltet ist, und in den geteilten Sammlungen, die er anlegt oder denen er
-  beitritt (Abschnitt 4);
+- in die App eingegebene Daten an den Entwickler übermitteln. Daten verlassen das Gerät nur auf
+  Wunsch des Nutzers und nur auf folgenden Wegen: als verschlüsselte Kopie in seinem eigenen
+  iCloud-Konto, solange die Synchronisierung eingeschaltet ist; in den geteilten Sammlungen, die er
+  anlegt oder denen er beitritt (Abschnitt 4); in einem Archiv, das er exportiert (Abschnitt 8);
+  und als Text, wenn er für einen oder mehrere Einträge *Teilen* wählt. In diesem Fall übergibt die
+  App eine Zusammenfassung dieser Einträge (Name, Wirkstärke, Wirkstoffe, Hersteller,
+  Anwendungsart, die Packungen mit ihren Mengen und Daten, die Angaben aus der Packungsbeilage und
+  die Notizen) an das iOS-Teilen-Menü, und der Nutzer bestimmt, wohin sie gesendet wird;
 - Software Development Kits für Analyse, Attribution, Werbung oder Absturzberichte enthalten;
 - Nutzer über Apps oder Websites hinweg verfolgen und fragt aus diesem Grund auch nicht nach der
   Erlaubnis zum Tracking;
@@ -89,18 +94,24 @@ Die einzige Netzwerkaktivität im Zusammenhang mit der App ist:
   Datenbank des iCloud-Kontos des Nutzers aus und jede geteilte Sammlung mit dem iCloud-Konto der
   Person, die sie teilt. Apple meldet der App Änderungen mit stillen Mitteilungen, die nicht
   angezeigt werden;
+- eine Abfrage der privaten Datenbank des iCloud-Kontos des Nutzers über Apples Dienst CloudKit,
+  mit der die App feststellt, ob dort eine Kopie ihrer Daten liegt. Die App stellt die Abfrage,
+  wenn sie gestartet wird oder in den Vordergrund zurückkehrt und die Synchronisierung nicht läuft.
+  Die Abfrage enthält keine in die App eingegebenen Daten, und ihr Ergebnis wird nur innerhalb der
+  App verwendet, um die Optionen anzubieten, die diese Kopie betreffen (Abschnitt 4);
 - der In-App-Kauf über Apple (siehe Abschnitt 9);
 - Webseiten, die der Nutzer aus der App heraus öffnet und die in Safari innerhalb der App angezeigt
   werden: diese Rechtstexte (auf GitHub Pages), die Ideen-Seite unter remedies.fider.io (betrieben
   von Fider), eine Support-Seite von Apple und die in den Registerhinweisen verlinkten offiziellen
   Quellen. Für jede gilt die Datenschutzerklärung der Website, die sie ausliefert, und die App
   übermittelt ihr nichts über den Nutzer. Außerdem öffnet die App den App Store, wenn für die
-  weitere Synchronisierung ein Update nötig ist;
+  weitere Synchronisierung ein Update nötig ist, und Apples Seite mit den Abonnements des Nutzers,
+  wenn das systemeigene Fenster zu ihrer Verwaltung nicht angezeigt werden kann;
 - E-Mails, die der Nutzer aus der App heraus schreibt und die in seiner eigenen Mail-App an den
   Entwickler adressiert geöffnet werden. Eine Feedback-E-Mail ist unterhalb des Platzes für die
   Nachricht des Nutzers mit der Version der App, der iOS-Version, dem Modell des Geräts (zum
-  Beispiel „iPhone 15 Pro“), der Sprache der App und der Angabe, ob Remedies Plus aktiv ist,
-  vorausgefüllt. Ist in den letzten 30 Tagen die App oder eine Aktion in ihr fehlgeschlagen, enthält
+  Beispiel „iPhone 15 Pro“), der Sprache der App, der Angabe, ob Remedies Plus aktiv ist, und, solange die App ihre
+  Beispieldaten zeigt (Demomodus), einer Zeile mit diesem Hinweis vorausgefüllt. Ist in den letzten 30 Tagen die App oder eine Aktion in ihr fehlgeschlagen, enthält
   die E-Mail außerdem eine technische Aufzeichnung der letzten Fehler: Datum und Uhrzeit, die Version
   der App, einen Code, der die Aktion und die Ursache bezeichnet, die technische Beschreibung des
   Fehlers und die Stelle im Code der App, an der er auftrat. Die App bewahrt diese Aufzeichnung auf
@@ -153,7 +164,8 @@ Einträge lesen kann; solange die Einträge gesperrt sind (die App ihren Schlüs
 bleiben sie bis zu einem späteren Start. Fotos werden
 verschlüsselt gespeichert: Eines, das sich nicht verschlüsseln lässt (etwa weil der Gerätespeicher
 voll ist), wird nicht aufbewahrt, und die App bittet darum, es erneut hinzuzufügen. Auch das zuletzt
-exportierte Archiv (Abschnitt 8) bleibt bis zum nächsten Export im Cache. Während ein Backup der App
+exportierte Archiv (Abschnitt 8) bleibt im Cache, bis zum nächsten Export oder bis zum nächsten
+Start der App, je nachdem, was früher eintritt. Während ein Backup der App
 erstellt, wiederhergestellt oder exportiert wird, durchlaufen seine Daten den Cache unverschlüsselt und
 werden gleich danach gelöscht, spätestens beim nächsten Start. Der Cache gehört zum
 privaten Speicher der App, ist nicht Teil von Gerätebackups und wird durch *App zurücksetzen*
@@ -164,8 +176,10 @@ Journals und der Messwerte auf, mit den Erinnerungs- und anderen Einstellungen, 
 wandern (nicht den Erinnerungsverlauf, die letzten Suchen oder den Stand von Remedies Plus): eines
 am Tag, wenn sich die Daten geändert haben, eines, bevor die Daten ersetzt oder mit der Kopie in
 iCloud zusammengeführt werden (durch eine Wiederherstellung, durch die Übernahme der Kopie in iCloud
-oder durch das Zusammenführen beider beim Einschalten der Synchronisierung) und bevor der Nutzer
-einer geteilten Sammlung beitritt, und jedes, das er selbst erstellt. Ein Backup enthält keine
+oder durch das Zusammenführen beider beim Einschalten der Synchronisierung), eines, bevor der Nutzer
+einer geteilten Sammlung beitritt, eines, bevor die App Änderungen übernimmt, die sie beim
+regelmäßigen Vergleich der Daten des Geräts mit der Kopie in iCloud findet, und jedes, das er selbst
+erstellt. Ein Backup enthält keine
 eigenen Fotos; ein Foto, auf das ein Backup verweist, bleibt auf dem Gerät, solange irgendein Backup
 darauf verweist. Backups sind mit demselben Schlüssel verschlüsselt wie die Daten, werden von der
 Synchronisierung nicht an iCloud gesendet und sind unter Einstellungen → Daten → *Backups*
@@ -186,8 +200,11 @@ bleibt, bis der Nutzer sie in den Einstellungen der App einschaltet. Solange sie
 bewahrt die App über Apples Dienst CloudKit eine Kopie der Einträge, Sammlungen, Einnahmepläne, Zeitpläne,
 des Journals, der Fotos und der Einstellungen in der privaten Datenbank des eigenen iCloud-Kontos
 des Nutzers auf und bringt sie auf seine anderen Geräte, die mit demselben Konto angemeldet sind.
-Geteilte Sammlungen werden davon getrennt aufbewahrt, wie unten beschrieben. Zwei Einstellungen
-bleiben jedem Gerät selbst überlassen: ob Erinnerungen eingeschaltet sind und ob sie Namen zeigen.
+Geteilte Sammlungen werden davon getrennt aufbewahrt, wie unten beschrieben. Von den Einstellungen
+enthält die Kopie die Reihenfolge, in der Packungen verbraucht werden, die Angabe, ob Hinweise auf
+Karten gezeigt werden, die Maßeinheiten und die Erinnerungseinstellungen. Ob Erinnerungen
+eingeschaltet sind und ob sie Namen zeigen, bleibt jedem Gerät selbst überlassen, ebenso jede andere
+Einstellung, etwa die Sprache und das Design.
 Jeder Eintrag wird auf dem Gerät verschlüsselt, bevor er gesendet wird, und zwar mit einem eigenen
 Schlüssel, den die App erzeugt und im iCloud-Schlüsselbund des Nutzers aufbewahrt, den Apple mit
 Ende-zu-Ende-Verschlüsselung schützt. Die Synchronisierung ist so angelegt, dass die Kopie nur auf
@@ -206,7 +223,8 @@ Nutzer eine Sammlung mit Personen teilen, die er über Apples eigene Einladung e
 in Nachrichten oder Mail), oder einer Sammlung beitreten, zu der er eingeladen wurde. Für den
 Beitritt ist eine Einladung nötig, und geteilt wird erst, wenn der Nutzer es verlangt.
 
-*Was geteilt wird.* Der Inhalt dieser Sammlung: ihre Einträge mit ihren Angaben, etwa Notizen,
+*Was geteilt wird.* Der Inhalt dieser Sammlung: ihre Einträge, auch die archivierten, mit ihren
+Angaben, etwa Notizen,
 Fotos, Etiketten, Codes, Text der Packungsbeilage und Erinnerungseinstellungen für Verfall und
 niedrigen Bestand; ihre Packungen, Mengen und Verfallsdaten; sowie Name und Symbol der Sammlung.
 Erfasst ein Teilnehmer, dass er etwas daraus verwendet hat, werden auch Menge und Zeitpunkt geteilt,
@@ -218,7 +236,7 @@ Sammlungen werden nicht geteilt. Ebenso wenig das, was der Nutzer vor dem Beitri
 zu einer Sammlung hinzugefügt hatte: Es kommt in eine eigene Sammlung.
 
 *Wer sie sehen und ändern kann.* Alle, die beigetreten sind, können den Inhalt der Sammlung sehen,
-ändern und löschen und haben eine Kopie auf ihrem eigenen Gerät. Was jemand zu einer Sammlung
+ändern, archivieren und löschen und haben eine Kopie auf ihrem eigenen Gerät. Was jemand zu einer Sammlung
 hinzufügt, die eine andere Person teilt, liegt in der iCloud dieser Person und bleibt dort, wenn
 derjenige, der es hinzugefügt hat, die Sammlung verlässt. Auch später eingeladene Personen können es
 sehen. Der Entwickler hat keinen Zugang zu geteilten Sammlungen.
@@ -288,7 +306,8 @@ gesendet.
 
 ## 7. Erinnerungen
 
-Erinnerungen werden von iOS lokal geplant. Die App verwendet keinen Server für Push-Mitteilungen,
+Erinnerungen werden von iOS lokal geplant und nur angezeigt, wenn der Nutzer der App das Senden von
+Mitteilungen erlaubt hat. Die App verwendet keinen Server für Push-Mitteilungen,
 und keine Erinnerung wird von außerhalb des Geräts gesendet. Die einzigen Mitteilungen, die das
 Gerät von außen erreichen, sind die stillen, mit denen iCloud bei eingeschalteter Synchronisierung
 eine Änderung meldet, und sie werden nicht angezeigt. Welche Inhalte einer Erinnerung auf dem
@@ -324,7 +343,9 @@ direkt in der App ausgeübt:
   Register in diesem Monat, damit ein Zurücksetzen sie nicht zurückbringt. Auch das Löschen der App
   entfernt ihre Daten vom Gerät. In beiden Fällen bleiben der Verschlüsselungsschlüssel im
   iOS-Schlüsselbund und seine Kopie im iCloud-Schlüsselbund des Nutzers, wo sie nur noch ein früher
-  erstelltes Gerätebackup entschlüsseln können. Meldet sich der Nutzer bei eingeschalteter
+  erstelltes Gerätebackup entschlüsseln können. Nach dem Löschen der App bewahrt der
+  iOS-Schlüsselbund außerdem einen Vermerk darüber auf, dass die Einführung der App gezeigt wurde,
+  damit sie nicht erneut gezeigt wird. Meldet sich der Nutzer bei eingeschalteter
   iCloud-Synchronisierung von iCloud ab oder wechselt er seinen Apple Account, fragt die App, ob die
   Daten auf dem Gerät bleiben sollen; *Löschen* entfernt die Einträge, die Fotos und die Backups der
   App. Bei eingeschalteter iCloud-Synchronisierung schaltet ein Zurücksetzen die Synchronisierung auf diesem
@@ -339,8 +360,9 @@ direkt in der App ausgeübt:
   Eintrag noch ein Backup verweist, werden beim nächsten Start der App gelöscht, sofern sie dann
   überhaupt Einträge enthält; bis dahin bleiben sie erhalten, damit das Löschen rückgängig gemacht
   werden kann. Wird ein Eintrag gelöscht, entscheidet der Nutzer, ob seine Journaleinträge
-  mitgelöscht werden; behaltene Journaleinträge enthalten den Namen, den Wirkstoff und die
-  Wirkstärke des Eintrags, damit das Journal weiterhin stimmt.
+  mitgelöscht werden; behaltene Journaleinträge enthalten die Art und den Namen des Eintrags, seine
+  Darreichungsform oder Unterart, seine Einheit, bei einem Medikament den Wirkstoff und die
+  Wirkstärke und bei einem Verbrauchsmaterial dessen Merkmale, damit das Journal weiterhin stimmt.
 
 Nutzer im Vereinigten Königreich oder in der Europäischen Union haben nach der DSGVO außerdem das
 Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, und können vom Entwickler Auskunft
@@ -374,15 +396,15 @@ Apples Verarbeitung dieser Daten gilt Apples Datenschutzrichtlinie.
 ## 10. Kinder
 
 Die App richtet sich nicht an Kinder. Sie ist als Organizer für den Haushalt gedacht, und die
-Informationen darin werden von der erwachsenen Person eingegeben, die die App nutzt, und in einer
-geteilten Sammlung von deren Teilnehmern.
+Informationen darin werden von der Person eingegeben, die die App nutzt, und in einer geteilten
+Sammlung von deren Teilnehmern.
 
 ## 11. Sicherheit
 
 Die von der App gespeicherten Daten sind im Ruhezustand verschlüsselt, und die Kopie in iCloud bei
 eingeschalteter Synchronisierung ist Ende-zu-Ende-verschlüsselt (Abschnitt 4, der auch beschreibt,
-wie geteilte Sammlungen aufbewahrt werden); abgesehen von der Synchronisierung stellt die App selbst
-keine Netzwerkverbindungen her. Die App läuft in der App-Sandbox von iOS, die verhindert, dass
+wie geteilte Sammlungen aufbewahrt werden); abgesehen von der Synchronisierung und der in
+Abschnitt 3 beschriebenen Abfrage stellt die App selbst keine Netzwerkverbindungen her. Die App läuft in der App-Sandbox von iOS, die verhindert, dass
 andere Apps ihre Dateien lesen. Es verbleiben die Risiken, die alle auf einem Telefon gespeicherten
 Daten betreffen, insbesondere die Nutzung eines entsperrten Geräts durch eine andere Person und
 unverschlüsselte Computer-Backups (siehe Abschnitt 4).
@@ -430,12 +452,6 @@ gelöscht. Andernfalls wird die Adresse so lange gespeichert, wie das Abonnement
 **Speicherung auf dem Gerät des Besuchers.** Die Website setzt keine Cookies. Wählt ein Besucher auf
 der Website ein Design oder eine Sprache, wird diese Wahl im Sitzungsspeicher des Browsers nur für
 den aktuellen Tab aufbewahrt; sie wird nirgendwohin gesendet und beim Schließen des Tabs gelöscht.
-
-**Das Video.** Das Video auf der Website wird erst geladen, wenn der Besucher auf Wiedergabe drückt.
-Bis dahin zeigt die Website ein eigenes Standbild und stellt keine Anfrage an YouTube. Mit dem Druck
-auf Wiedergabe wird das Video von YouTubes Domain mit erweitertem Datenschutz, youtube-nocookie.com,
-geladen; ab diesem Zeitpunkt kann Google nach Googles eigener Datenschutzerklärung Daten verarbeiten
-und Cookies setzen.
 
 **Alles Übrige** auf der Website (Schriften, Bilder und Skripte) wird von der Website selbst
 ausgeliefert. Links zu anderen Websites wie Ko-fi und Instagram laden nichts, bevor sie angeklickt

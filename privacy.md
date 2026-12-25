@@ -8,7 +8,7 @@ lang: en
 # Privacy Policy
 
 **Effective date:** 16 August 2026
-**Last updated:** 21 December 2026
+**Last updated:** 26 December 2026
 
 
 ---
@@ -23,9 +23,10 @@ default), the App also keeps that data in the user's own iCloud account, encrypt
 with a key the Developer does not hold, so that it reaches the user's other devices (Section 4). A
 shared collection, whether the user shares it or joins it, is kept in iCloud so that its participants
 can open it (Section 4, *Shared collections*).
-Apart from that, the App makes no network requests of its own; the only other network activity
-associated with it is Apple's in-app purchase flow, and web pages or emails the user chooses to
-open from it (Section 3). It contains no analytics, advertising or crash-reporting services.
+Apart from that, the App makes one network request of its own: it asks the user's own iCloud account
+whether a copy of the App's data is held there, and transmits no data entered into the App in doing
+so (Section 3). The only other network activity associated with the App is Apple's in-app purchase
+flow, and web pages or emails the user chooses to open from it (Section 3). It contains no analytics, advertising or crash-reporting services.
 Through Apple, the Developer receives crash reports from users who allow it, and the feedback that
 people testing a pre-release version choose to send (Section 3). Apart from what a tester shows in
 such feedback, nothing entered into the App reaches the Developer. The Developer has no access to that
@@ -65,9 +66,14 @@ The Developer does not collect personal data through the App.
 In particular, the App does **not**:
 
 - create user accounts or request a name, email address or telephone number;
-- transmit data entered into the App to the Developer. At the user's request, data leaves the
-  device in two ways: as the encrypted copy kept in the user's own iCloud account while sync is
-  on, and in the shared collections the user starts or joins (Section 4);
+- transmit data entered into the App to the Developer. Data leaves the device only at the user's
+  request, and only in the following ways: as the encrypted copy kept in the user's own iCloud
+  account while sync is on; in the shared collections the user starts or joins (Section 4); in an
+  archive the user exports (Section 8); and as text, when the user chooses *Share* for one or more
+  records. In that case the App passes a summary of those records (name, strength, active
+  substances, manufacturer, route of administration, the packages with their quantities and dates,
+  the details taken from the leaflet and the notes) to the iOS share sheet, and the user chooses
+  where it is sent;
 - include analytics, attribution, advertising or crash-reporting software development kits;
 - track users across apps or websites, and for that reason does not request tracking permission;
 - access contacts, location, the calendar or the microphone, or read any data from Apple Health
@@ -79,16 +85,23 @@ The only network activity associated with the App is:
   of its data with the private database of the user's iCloud account, and each shared collection
   with the iCloud account of the person who shares it, through Apple's CloudKit service. Apple
   tells the App of changes with silent notifications, which are not shown;
+- a query to the private database of the user's iCloud account, through Apple's CloudKit service,
+  by which the App establishes whether a copy of its data is held there. The App makes the query
+  when it is started or returns to the foreground and sync is not running. The query contains no
+  data entered into the App, and its result is used only within the App, to offer the options that
+  concern that copy (Section 4);
 - Apple's in-app purchase flow (see Section 9);
 - web pages the user chooses to open from the App, shown in Safari inside the App: these legal
   documents (on GitHub Pages), the ideas board at remedies.fider.io (run by Fider), an Apple support
   page and the official sources linked in the register credits. Each is subject to the privacy
   policy of the site that serves it, and the App sends it nothing about the user. The App also opens
-  the App Store when an update is needed to keep syncing;
+  the App Store when an update is needed to keep syncing, and Apple's page of the user's
+  subscriptions when the system's own window for managing them cannot be shown;
 - emails the user chooses to write from the App, which open in the user's own mail app addressed
   to the Developer. A feedback email is pre-filled, below the space for the user's message, with
   the App's version, the iOS version, the model of the device (for example "iPhone 15 Pro"), the
-  App's language and whether Remedies Plus is active. If the App, or an action
+  App's language, whether Remedies Plus is active and, while the App shows its sample data (Demo
+  mode), a line stating so. If the App, or an action
   in it, failed within the last 30 days, the email also contains a technical record of the most
   recent failures: the date and time, the App's version, a code identifying the action and the cause,
   the technical description of the error and the place in the App's code where it occurred. The App
@@ -137,7 +150,8 @@ or chosen in the App pass through the cache before they are encrypted, and those
 the next time the App starts with its records readable; while the records are locked (the App cannot
 read its key), they wait for a later start. Photographs are stored encrypted: one that cannot be
 encrypted (for example, when the device is out of space) is not kept, and the App asks for it again.
-The last exported archive (Section 8) also stays in the cache until the next export. While one of
+The last exported archive (Section 8) also stays in the cache until the next export or until the
+App is next started, whichever comes first. While one of
 the App's backups is made, restored or exported, its data passes through the cache unencrypted and
 is deleted straight after, or at the latest at the next start. The cache is part of the App's
 private storage, is not included in device backups, and is cleared by *Reset the app* (Section 8).
@@ -146,8 +160,9 @@ private storage, is not included in device backups, and is cleared by *Reset the
 journal and measurements, with the reminder and other settings that travel with them (not the
 reminder history, recent searches or the Remedies Plus state): one a day when the data has changed,
 one before the data is replaced or merged with the copy in iCloud (by a restore, by replacing it
-with the copy in iCloud, or by merging the two when sync is turned on) and before joining a shared
-collection, and any the user makes. A backup holds no photographs of its own; a photograph a backup
+with the copy in iCloud, or by merging the two when sync is turned on), one before joining a shared
+collection, one before the App applies changes found in its periodic comparison of the device's data
+with the copy in iCloud, and any the user makes. A backup holds no photographs of its own; a photograph a backup
 refers to is kept on the device for as long as any backup refers to it. Backups are encrypted with
 the same key as the data, are not sent to iCloud by sync, and are listed in Settings → Data →
 *Backups*, where each can be restored, exported as an archive (Section 8) or deleted.
@@ -164,8 +179,10 @@ archive (see Section 8).
 App's settings. While it is on, the App keeps a copy of the records, collections, courses,
 schedules, journal, photographs and settings in the private database of the user's own iCloud
 account, through Apple's CloudKit service, and brings it to the user's other devices signed in to
-the same account. Shared collections are kept apart, as described below. Two settings stay each
-device's own: whether reminders are on, and whether they show names. Each item is encrypted on the
+the same account. Shared collections are kept apart, as described below. Of the settings, the copy
+holds the order in which packages are used up, whether hints are shown on cards, the units of
+measurement and the reminder settings. Whether reminders are on and whether they show names stay
+each device's own, as does every other setting, such as the language and the theme. Each item is encrypted on the
 device before it is sent, with a separate key that the App creates and keeps in the user's iCloud
 Keychain, which Apple protects with end-to-end encryption. Sync is designed so that the copy can be
 read only on the user's own devices, and the Developer has no access to the user's iCloud account.
@@ -181,7 +198,8 @@ with people they invite through Apple's own invitation (for example in Messages 
 one they are invited to. Joining takes an invitation, and nothing is shared until the user asks
 for it.
 
-*What is shared.* The contents of that collection: its records with their details, such as notes,
+*What is shared.* The contents of that collection: its records, archived ones included, with their
+details, such as notes,
 photographs, labels, codes, leaflet text and reminder settings for expiry and low stock; their
 packages, quantities and expiry dates; and the collection's name and icon. When a participant logs
 using something from it, the amount and the time are shared as well, so that everyone sees the
@@ -191,8 +209,8 @@ of the device it was made on. The rest of the journal, courses, schedules, measu
 and other collections are not shared. Nor is what the user had added to a collection for
 themselves before joining it: that moves to a collection of their own.
 
-*Who can see and change it.* Everyone who has joined can see, change and delete what is in the
-collection, and keeps a copy on their own device. What a person adds to a collection shared by
+*Who can see and change it.* Everyone who has joined can see, change, archive and delete what is in
+the collection, and keeps a copy on their own device. What a person adds to a collection shared by
 someone else is kept in that person's iCloud and stays there if the one who added it leaves.
 People invited later can see it too. The Developer has no access to shared collections.
 
@@ -253,7 +271,8 @@ product chosen are not sent to the Developer or to any third party.
 
 ## 7. Reminders
 
-Reminders are scheduled locally by iOS. The App does not use a push-notification server, and no
+Reminders are scheduled locally by iOS and are shown only if the user has allowed the App to send
+notifications. The App does not use a push-notification server, and no
 reminder is sent from outside the device. The only notifications that reach the device from outside
 are the silent ones iCloud sends to report a change while sync is on, and they are not shown. The
 content of reminders shown on the lock screen is set by the user; by default, a reminder does
@@ -284,7 +303,8 @@ directly in the App:
   of free uses of Smart Scan and Register Fill this month, so that a reset does not restore them.
   Deleting the App also removes its data from the device. After either, the encryption key remains
   in the iOS Keychain and its copy in the user's iCloud Keychain, where they can decrypt only a
-  device backup made earlier. When the user signs out of iCloud or changes their Apple Account while
+  device backup made earlier. After the App is deleted, the iOS Keychain also retains a mark that
+  the App's introduction has been shown, so that it is not shown again. When the user signs out of iCloud or changes their Apple Account while
   iCloud sync is on, the App asks whether to keep the data on the device; *Delete* removes the
   records, the photographs and the App's backups. With iCloud sync on, a
   reset turns sync off on that device and leaves the copy in iCloud, which Settings → Data → *Delete
@@ -297,8 +317,9 @@ directly in the App:
   newer ones (Section 4). Photographs that no record and no backup refers to are deleted when the App
   next starts, unless it then holds no records at all; until then they are kept so that a deletion
   can be undone. When a record is deleted, the user chooses whether
-  its journal entries go with it; entries that are kept hold the record's name, active substance
-  and strength, so that the journal still reads correctly.
+  its journal entries go with it; entries that are kept hold the record's type and name, its form or
+  kind, its unit, a medicine's active substance and strength and a supply's characteristics, so that
+  the journal still reads correctly.
 
 Users in the United Kingdom or the European Union also have the right under the GDPR to lodge a
 complaint with a data protection supervisory authority, and to request from the Developer access
@@ -329,13 +350,13 @@ that data is governed by Apple's privacy policy.
 ## 10. Children
 
 The App is not directed at children. It is intended as a household organiser, and the information in
-it is entered by the adult using the App and, in a shared collection, by its participants.
+it is entered by the person using the App and, in a shared collection, by its participants.
 
 ## 11. Security
 
 Data held by the App is encrypted at rest, and the copy kept in iCloud while sync is on is encrypted
-end-to-end (Section 4, which also describes how shared collections are kept); apart from sync, the
-App makes no network connections of its own. The App runs within the iOS app sandbox, which prevents
+end-to-end (Section 4, which also describes how shared collections are kept); apart from sync and the
+query described in Section 3, the App makes no network connections of its own. The App runs within the iOS app sandbox, which prevents
 other apps from reading its files. The remaining risks are those common to any data stored on a
 phone, in particular use of an unlocked device by another person and unencrypted computer backups
 (see Section 4).
@@ -380,11 +401,6 @@ the subscription lasts.
 **Storage on the visitor's device.** The Website sets no cookies. If a visitor chooses a theme or a
 language on the Website, that choice is kept in the browser's session storage for the current tab
 only; it is not sent anywhere and is cleared when the tab is closed.
-
-**The video.** The video on the Website is not loaded until the visitor presses Play. Until then the
-Website shows its own still image and makes no request to YouTube. Pressing Play loads the video
-from YouTube's privacy-enhanced domain, youtube-nocookie.com; from that point Google may process data
-and set cookies under Google's own privacy policy.
 
 **Everything else** on the Website (fonts, images and scripts) is served from the Website itself.
 Links to other sites, such as Ko-fi and Instagram, load nothing until they are followed.

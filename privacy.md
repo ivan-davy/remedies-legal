@@ -44,8 +44,7 @@ The sections below set this out in detail.
 The App is developed by **Ivan Davydov**, an individual entrepreneur registered in Georgia (the
 "Developer"). No company or other legal entity is involved.
 
-Contact: **ivandavy@remediesapp.com**, Batumi, Georgia. The Developer's full address is published in
-the Impressum: <https://ivan-davy.github.io/remedies-legal/impressum>.
+Contact: **ivandavy@remediesapp.com**, Batumi, Georgia.
 
 The Developer does not process the personal data entered into the App (see Sections 3 and 4) and is
 therefore not a controller of that data. The Developer is a controller only of data that a user

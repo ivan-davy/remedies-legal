@@ -50,8 +50,7 @@ Die folgenden Abschnitte erläutern dies im Einzelnen.
 Die App wird von **Ivan Davydov** entwickelt, einem in Georgien registrierten Einzelunternehmer
 (der „Entwickler“). Eine Gesellschaft oder sonstige juristische Person ist nicht beteiligt.
 
-Kontakt: **ivandavy@remediesapp.com**, Batumi, Georgien. Die vollständige Anschrift des Entwicklers
-ist im Impressum veröffentlicht: <https://ivan-davy.github.io/remedies-legal/impressum>.
+Kontakt: **ivandavy@remediesapp.com**, Batumi, Georgien.
 
 Der Entwickler verarbeitet die in die App eingegebenen personenbezogenen Daten nicht (siehe
 Abschnitte 3 und 4) und ist daher für diese Daten nicht Verantwortlicher. Verantwortlicher ist der
